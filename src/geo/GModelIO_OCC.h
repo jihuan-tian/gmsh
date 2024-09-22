@@ -60,11 +60,11 @@ private:
 
   // cache of <dim,tag> pairs corresponding to entities that will need to be
   // removed from the model at the next synchronization
-  std::set<std::pair<int, int> > _toRemove;
+  std::set<std::pair<int, int>> _toRemove;
 
   // cache of <dim,tag> pairs corresponding to entities that should not be
   // unbound during boolean operations
-  std::set<std::pair<int, int> > _toPreserve;
+  std::set<std::pair<int, int>> _toPreserve;
 
   // mesh attributes
   OCCAttributesRTree *_attributes;
@@ -100,7 +100,7 @@ private:
   // recursive is set) of the highest dimension; if returnNewOnly is set, only
   // return newly bound entities in outDimTags.
   void _multiBind(const TopoDS_Shape &shape, int tag,
-                  std::vector<std::pair<int, int> > &outDimTags,
+                  std::vector<std::pair<int, int>> &outDimTags,
                   bool returnHighestDimOnly, bool recursive = false,
                   bool returnNewOnly = false);
 
@@ -120,7 +120,7 @@ private:
   int _getMaxDim();
 
   // get (dim,tag) of all shapes (that will be) bound to tags
-  void _getAllDimTags(std::vector<std::pair<int, int> > &dimTags, int dim = 99);
+  void _getAllDimTags(std::vector<std::pair<int, int>> &dimTags, int dim = 99);
 
   // add a shape and all its subshapes to _vmap, _emap, ..., _somap
   void _addShapeToMaps(const TopoDS_Shape &shape);
@@ -131,29 +131,29 @@ private:
                   bool makeSolids, double scaling = 0.0);
 
   // apply a geometrical transformation
-  bool _transform(const std::vector<std::pair<int, int> > &inDimTags,
+  bool _transform(const std::vector<std::pair<int, int>> &inDimTags,
                   BRepBuilderAPI_Transform *tfo,
                   BRepBuilderAPI_GTransform *gtfo);
 
   // add bspline
-  bool _addBSpline(int &tag, const std::vector<int> &pointTags, int mode,
-                   const int degree = -1,
-                   const std::vector<double> &weights = std::vector<double>(),
-                   const std::vector<double> &knots = std::vector<double>(),
-                   const std::vector<int> &multiplicities = std::vector<int>(),
-                   const std::vector<SVector3> &tangents = std::vector<SVector3>());
+  bool
+  _addBSpline(int &tag, const std::vector<int> &pointTags, int mode,
+              const int degree = -1,
+              const std::vector<double> &weights = std::vector<double>(),
+              const std::vector<double> &knots = std::vector<double>(),
+              const std::vector<int> &multiplicities = std::vector<int>(),
+              const std::vector<SVector3> &tangents = std::vector<SVector3>());
 
   // apply extrusion-like operations
   bool _extrudePerDim(int mode, int inDim, const std::vector<int> &inTags,
                       double x, double y, double z, double dx, double dy,
                       double dz, double ax, double ay, double az, double angle,
-                      int wireTag,
-                      std::vector<std::pair<int, int> > &outDimTags,
+                      int wireTag, std::vector<std::pair<int, int>> &outDimTags,
                       ExtrudeParams *e, const std::string &trihedron);
-  bool _extrude(int mode, const std::vector<std::pair<int, int> > &inDimTags,
+  bool _extrude(int mode, const std::vector<std::pair<int, int>> &inDimTags,
                 double x, double y, double z, double dx, double dy, double dz,
                 double ax, double ay, double az, double angle, int wireTag,
-                std::vector<std::pair<int, int> > &outDimTags,
+                std::vector<std::pair<int, int>> &outDimTags,
                 ExtrudeParams *e = nullptr, const std::string &trihedron = "");
 
   // apply fillet-like operations
@@ -161,8 +161,7 @@ private:
                const std::vector<int> &curveTags,
                const std::vector<int> &surfaceTags,
                const std::vector<double> &param,
-               std::vector<std::pair<int, int> > &outDimTags,
-               bool removeVolume);
+               std::vector<std::pair<int, int>> &outDimTags, bool removeVolume);
 
   // set extruded mesh attributes
   void _setExtrudedAttributes(const TopoDS_Compound &c, BRepSweep_Prism *p,
@@ -214,8 +213,9 @@ public:
                   double angle1, double angle2,
                   const std::vector<double> &N = std::vector<double>(),
                   const std::vector<double> &V = std::vector<double>());
-  bool addSpline(int &tag, const std::vector<int> &pointTags,
-                 const std::vector<SVector3> &tangents = std::vector<SVector3>());
+  bool
+  addSpline(int &tag, const std::vector<int> &pointTags,
+            const std::vector<SVector3> &tangents = std::vector<SVector3>());
   bool addBezier(int &tag, const std::vector<int> &pointTags);
   bool addBSpline(int &tag, const std::vector<int> &pointTags,
                   const int degree = -1,
@@ -278,135 +278,131 @@ public:
   // thrusections and thick solids (can create multiple entities)
   bool addThruSections(int tag, const std::vector<int> &wireTags,
                        bool makeSolid, bool makeRuled,
-                       std::vector<std::pair<int, int> > &outDimTags,
+                       std::vector<std::pair<int, int>> &outDimTags,
                        int maxDegree = -1, const std::string &continuity = "",
                        const std::string &parametrization = "",
                        bool smoothing = false);
   bool addThickSolid(int tag, int solidTag,
                      const std::vector<int> &excludeFaceTags, double offset,
-                     std::vector<std::pair<int, int> > &outDimTags);
+                     std::vector<std::pair<int, int>> &outDimTags);
 
   // extrude and revolve
-  bool extrude(const std::vector<std::pair<int, int> > &inDimTags, double dx,
+  bool extrude(const std::vector<std::pair<int, int>> &inDimTags, double dx,
                double dy, double dz,
-               std::vector<std::pair<int, int> > &outDimTags,
+               std::vector<std::pair<int, int>> &outDimTags,
                ExtrudeParams *e = nullptr);
-  bool revolve(const std::vector<std::pair<int, int> > &inDimTags, double x,
+  bool revolve(const std::vector<std::pair<int, int>> &inDimTags, double x,
                double y, double z, double ax, double ay, double az,
-               double angle, std::vector<std::pair<int, int> > &outDimTags,
+               double angle, std::vector<std::pair<int, int>> &outDimTags,
                ExtrudeParams *e = nullptr);
-  bool addPipe(const std::vector<std::pair<int, int> > &inDimTags, int wireTag,
-               std::vector<std::pair<int, int> > &outDimTags,
+  bool addPipe(const std::vector<std::pair<int, int>> &inDimTags, int wireTag,
+               std::vector<std::pair<int, int>> &outDimTags,
                const std::string &trihedron = "");
 
   // fillet
   bool fillet(const std::vector<int> &volumeTags,
               const std::vector<int> &curveTags,
               const std::vector<double> &radii,
-              std::vector<std::pair<int, int> > &outDimTags, bool removeVolume);
+              std::vector<std::pair<int, int>> &outDimTags, bool removeVolume);
 
   // chamfer
   bool chamfer(const std::vector<int> &volumeTags,
                const std::vector<int> &curveTags,
                const std::vector<int> &surfaceTags,
                const std::vector<double> &distances,
-               std::vector<std::pair<int, int> > &outDimTags,
-               bool removeVolume);
+               std::vector<std::pair<int, int>> &outDimTags, bool removeVolume);
 
   // defeaturing
   bool defeature(const std::vector<int> &volumeTags,
                  const std::vector<int> &surfaceTags,
-                 std::vector<std::pair<int, int> > &outDimTags,
+                 std::vector<std::pair<int, int>> &outDimTags,
                  bool removeVolume);
 
   // 2D fillet and chamfer
-  bool fillet2D(int &tag, const int edgeTag1,
-                const int edgeTag2,
+  bool fillet2D(int &tag, const int edgeTag1, const int edgeTag2,
                 double radius);
 
-  bool chamfer2D(int &tag, const int edgeTag1,
-                 const int edgeTag2,
-                 double distance1,
-                 double distance2);
+  bool chamfer2D(int &tag, const int edgeTag1, const int edgeTag2,
+                 double distance1, double distance2);
 
-  bool offsetCurve( const int curveLoopTag,
-                    double offset,
-                    std::vector<std::pair<int, int> > &outDimTags);
+  bool offsetCurve(const int curveLoopTag, double offset,
+                   std::vector<std::pair<int, int>> &outDimTags);
 
   // apply boolean operator
-  bool booleanOperator(
-    int tag, BooleanOperator op,
-    const std::vector<std::pair<int, int> > &objectDimTags,
-    const std::vector<std::pair<int, int> > &toolDimTags,
-    std::vector<std::pair<int, int> > &outDimTags,
-    std::vector<std::vector<std::pair<int, int> > > &outDimTagsMap,
-    bool removeObject, bool removeTool);
   bool
-  booleanUnion(int tag, const std::vector<std::pair<int, int> > &objectDimTags,
-               const std::vector<std::pair<int, int> > &toolDimTags,
-               std::vector<std::pair<int, int> > &outDimTags,
-               std::vector<std::vector<std::pair<int, int> > > &outDimTagsMap,
+  booleanOperator(int tag, BooleanOperator op,
+                  const std::vector<std::pair<int, int>> &objectDimTags,
+                  const std::vector<std::pair<int, int>> &toolDimTags,
+                  std::vector<std::pair<int, int>> &outDimTags,
+                  std::vector<std::vector<std::pair<int, int>>> &outDimTagsMap,
+                  bool removeObject, bool removeTool);
+  bool
+  booleanUnion(int tag, const std::vector<std::pair<int, int>> &objectDimTags,
+               const std::vector<std::pair<int, int>> &toolDimTags,
+               std::vector<std::pair<int, int>> &outDimTags,
+               std::vector<std::vector<std::pair<int, int>>> &outDimTagsMap,
                bool removeObject, bool removeTool);
   bool booleanIntersection(
-    int tag, const std::vector<std::pair<int, int> > &objectDimTags,
-    const std::vector<std::pair<int, int> > &toolDimTags,
-    std::vector<std::pair<int, int> > &outDimTags,
-    std::vector<std::vector<std::pair<int, int> > > &outDimTagsMap,
+    int tag, const std::vector<std::pair<int, int>> &objectDimTags,
+    const std::vector<std::pair<int, int>> &toolDimTags,
+    std::vector<std::pair<int, int>> &outDimTags,
+    std::vector<std::vector<std::pair<int, int>>> &outDimTagsMap,
     bool removeObject, bool removeTool);
   bool booleanDifference(
-    int tag, const std::vector<std::pair<int, int> > &objectDimTags,
-    const std::vector<std::pair<int, int> > &toolDimTags,
-    std::vector<std::pair<int, int> > &outDimTags,
-    std::vector<std::vector<std::pair<int, int> > > &outDimTagsMap,
+    int tag, const std::vector<std::pair<int, int>> &objectDimTags,
+    const std::vector<std::pair<int, int>> &toolDimTags,
+    std::vector<std::pair<int, int>> &outDimTags,
+    std::vector<std::vector<std::pair<int, int>>> &outDimTagsMap,
     bool removeObject, bool removeTool);
-  bool booleanFragments(
-    int tag, const std::vector<std::pair<int, int> > &objectDimTags,
-    const std::vector<std::pair<int, int> > &toolDimTags,
-    std::vector<std::pair<int, int> > &outDimTags,
-    std::vector<std::vector<std::pair<int, int> > > &outDimTagsMap,
-    bool removeObject, bool removeTool);
+  bool
+  booleanFragments(int tag,
+                   const std::vector<std::pair<int, int>> &objectDimTags,
+                   const std::vector<std::pair<int, int>> &toolDimTags,
+                   std::vector<std::pair<int, int>> &outDimTags,
+                   std::vector<std::vector<std::pair<int, int>>> &outDimTagsMap,
+                   bool removeObject, bool removeTool);
 
   // coherence (shortcut for booleanFragments)
   void removeAllDuplicates();
   bool mergeVertices(const std::vector<int> &tags);
 
   // apply transformations
-  bool translate(const std::vector<std::pair<int, int> > &inDimTags, double dx,
+  bool translate(const std::vector<std::pair<int, int>> &inDimTags, double dx,
                  double dy, double dz);
-  bool rotate(const std::vector<std::pair<int, int> > &inDimTags, double x,
+  bool rotate(const std::vector<std::pair<int, int>> &inDimTags, double x,
               double y, double z, double ax, double ay, double az,
               double angle);
-  bool dilate(const std::vector<std::pair<int, int> > &inDimTags, double x,
+  bool dilate(const std::vector<std::pair<int, int>> &inDimTags, double x,
               double y, double z, double a, double b, double c);
-  bool symmetry(const std::vector<std::pair<int, int> > &inDimTags, double a,
+  bool symmetry(const std::vector<std::pair<int, int>> &inDimTags, double a,
                 double b, double c, double d);
-  bool affine(const std::vector<std::pair<int, int> > &inDimTags,
+  bool affine(const std::vector<std::pair<int, int>> &inDimTags,
               const std::vector<double> &mat);
 
   // copy and remove
-  bool copy(const std::vector<std::pair<int, int> > &inDimTags,
-            std::vector<std::pair<int, int> > &outDimTags);
+  bool copy(const std::vector<std::pair<int, int>> &inDimTags,
+            std::vector<std::pair<int, int>> &outDimTags);
   bool remove(int dim, int tag, bool recursive = false);
-  bool remove(const std::vector<std::pair<int, int> > &dimTags,
+  bool remove(const std::vector<std::pair<int, int>> &dimTags,
               bool recursive = false);
 
   // import shapes from file
   bool importShapes(const std::string &fileName, bool highestDimOnly,
-                    std::vector<std::pair<int, int> > &outDimTags,
+                    std::vector<std::pair<int, int>> &outDimTags,
                     const std::string &format = "");
 
   // import shapes from TopoDS_Shape
   bool importShapes(const TopoDS_Shape *shape, bool highestDimOnly,
-                    std::vector<std::pair<int, int> > &outDimTags);
+                    std::vector<std::pair<int, int>> &outDimTags);
 
   // apply various healing algorithms to try to fix the shapes
-  bool healShapes(const std::vector<std::pair<int, int> > &inDimTags,
-                  std::vector<std::pair<int, int> > &outDimTags,
+  bool healShapes(const std::vector<std::pair<int, int>> &inDimTags,
+                  std::vector<std::pair<int, int>> &outDimTags,
                   double tolerance, bool fixDegenerated, bool fixSmallEdges,
                   bool fixSmallFaces, bool sewFaces, bool makeSolids);
 
   // convert shapes to NURBS
-  bool convertToNURBS(const std::vector<std::pair<int, int> > &dimTags);
+  bool convertToNURBS(const std::vector<std::pair<int, int>> &dimTags);
 
   // set meshing constraints
   void setMeshSize(int dim, int tag, double size);
@@ -419,26 +415,26 @@ public:
                     const std::string &format = "", bool onlyVisible = false);
 
   // queries
-  bool getEntities(std::vector<std::pair<int, int> > &dimTags, int dim);
+  bool getEntities(std::vector<std::pair<int, int>> &dimTags, int dim);
+  TopoDS_Face getTopoDSFace(const int tag);
+  TopoDS_Shape getTopoDSShape(const int dim, const int tag);
   bool getVertex(int tag, double &x, double &y, double &z);
   bool getBoundingBox(int dim, int tag, double &xmin, double &ymin,
                       double &zmin, double &xmax, double &ymax, double &zmax);
   bool getEntitiesInBoundingBox(double xmin, double ymin, double zmin,
                                 double xmax, double ymax, double zmax,
-                                std::vector<std::pair<int, int> > &dimTags,
+                                std::vector<std::pair<int, int>> &dimTags,
                                 int dim);
   bool getCurveLoops(int surfaceTag, std::vector<int> &curveLoopTags,
-                     std::vector<std::vector<int> > &curveTags);
+                     std::vector<std::vector<int>> &curveTags);
   bool getSurfaceLoops(int volumeTag, std::vector<int> &surfaceLoopTags,
-                       std::vector<std::vector<int> > &surfaceTags);
+                       std::vector<std::vector<int>> &surfaceTags);
   bool getMass(int dim, int tag, double &mass);
   bool getCenterOfMass(int dim, int tag, double &x, double &y, double &z);
   bool getMatrixOfInertia(int dim, int tag, std::vector<double> &mat);
-  bool getDistance(int dim1, int tag1,
-                     int dim2, int tag2,
-                     double &distance,
-                     double &x1, double &y1, double &z1,
-                     double &x2, double &y2, double &z2);
+  bool getDistance(int dim1, int tag1, int dim2, int tag2, double &distance,
+                   double &x1, double &y1, double &z1, double &x2, double &y2,
+                   double &z2);
   GVertex *getVertexForOCCShape(GModel *model, const TopoDS_Vertex &toFind);
   GEdge *getEdgeForOCCShape(GModel *model, const TopoDS_Edge &toFind);
   GFace *getFaceForOCCShape(GModel *model, const TopoDS_Face &toFind);
@@ -542,8 +538,9 @@ public:
   {
     return _error("add ellipse");
   }
-  bool addSpline(int &tag, const std::vector<int> &pointTags,
-                 const std::vector<SVector3> &tangents = std::vector<SVector3>())
+  bool
+  addSpline(int &tag, const std::vector<int> &pointTags,
+            const std::vector<SVector3> &tangents = std::vector<SVector3>())
   {
     return _error("add spline");
   }
@@ -670,7 +667,7 @@ public:
   }
   bool addThruSections(int tag, const std::vector<int> &wireTags,
                        bool makeSolid, bool makeRuled,
-                       std::vector<std::pair<int, int> > &outDimTags,
+                       std::vector<std::pair<int, int>> &outDimTags,
                        int maxDegree = -1, const std::string &continuity = "",
                        const std::string &parametrization = "",
                        bool smoothing = false)
@@ -679,26 +676,26 @@ public:
   }
   bool addThickSolid(int tag, int solidTag,
                      const std::vector<int> &excludeFaceTags, double offset,
-                     std::vector<std::pair<int, int> > &outDimTags)
+                     std::vector<std::pair<int, int>> &outDimTags)
   {
     return _error("add thick solid");
   }
-  bool extrude(const std::vector<std::pair<int, int> > &inDimTags, double dx,
+  bool extrude(const std::vector<std::pair<int, int>> &inDimTags, double dx,
                double dy, double dz,
-               std::vector<std::pair<int, int> > &outDimTags,
+               std::vector<std::pair<int, int>> &outDimTags,
                ExtrudeParams *e = 0)
   {
     return _error("extrude");
   }
-  bool revolve(const std::vector<std::pair<int, int> > &inDimTags, double x,
+  bool revolve(const std::vector<std::pair<int, int>> &inDimTags, double x,
                double y, double z, double ax, double ay, double az,
-               double angle, std::vector<std::pair<int, int> > &outDimTags,
+               double angle, std::vector<std::pair<int, int>> &outDimTags,
                ExtrudeParams *e = 0)
   {
     return _error("revolve");
   }
-  bool addPipe(const std::vector<std::pair<int, int> > &inDimTags, int wireTag,
-               std::vector<std::pair<int, int> > &outDimTags,
+  bool addPipe(const std::vector<std::pair<int, int>> &inDimTags, int wireTag,
+               std::vector<std::pair<int, int>> &outDimTags,
                const std::string &trihedron = "")
   {
     return _error("add pipe");
@@ -706,7 +703,7 @@ public:
   bool fillet(const std::vector<int> &volumeTags,
               const std::vector<int> &curveTags,
               const std::vector<double> &radii,
-              std::vector<std::pair<int, int> > &outDimTags, bool removeVolume)
+              std::vector<std::pair<int, int>> &outDimTags, bool removeVolume)
   {
     return _error("create fillet");
   }
@@ -714,79 +711,75 @@ public:
                const std::vector<int> &curveTags,
                const std::vector<int> &surfaceTags,
                const std::vector<double> &distances,
-               std::vector<std::pair<int, int> > &outDimTags, bool removeVolume)
+               std::vector<std::pair<int, int>> &outDimTags, bool removeVolume)
   {
     return _error("create chamfer");
   }
   bool defeature(const std::vector<int> &volumeTags,
                  const std::vector<int> &surfaceTags,
-                 std::vector<std::pair<int, int> > &outDimTags,
+                 std::vector<std::pair<int, int>> &outDimTags,
                  bool removeVolume)
   {
     return _error("defeature");
   }
-  bool fillet2D(int &tag, const int edgeTag1,
-                const int edgeTag2,
-                double radius)
+  bool fillet2D(int &tag, const int edgeTag1, const int edgeTag2, double radius)
   {
     return _error("create fillet in 2D");
   }
-  bool chamfer2D( int &tag, const int edgeTag1,
-                  const int edgeTag2,
-                  double distance1,
-                  double distance2)
+  bool chamfer2D(int &tag, const int edgeTag1, const int edgeTag2,
+                 double distance1, double distance2)
   {
     return _error("create chamfer in 2D");
   }
-  bool offsetCurve( const int curveLoopTag,
-                    double offset,
-                    std::vector<std::pair<int, int>> &outDimTags)
+  bool offsetCurve(const int curveLoopTag, double offset,
+                   std::vector<std::pair<int, int>> &outDimTags)
   {
     return _error("create offset curve");
   }
-  bool booleanOperator(
-    int tag, BooleanOperator op,
-    const std::vector<std::pair<int, int> > &objectDimTags,
-    const std::vector<std::pair<int, int> > &toolDimTags,
-    std::vector<std::pair<int, int> > &outDimTags,
-    std::vector<std::vector<std::pair<int, int> > > &outDimTagsMap,
-    bool removeObject, bool removeTool)
+  bool
+  booleanOperator(int tag, BooleanOperator op,
+                  const std::vector<std::pair<int, int>> &objectDimTags,
+                  const std::vector<std::pair<int, int>> &toolDimTags,
+                  std::vector<std::pair<int, int>> &outDimTags,
+                  std::vector<std::vector<std::pair<int, int>>> &outDimTagsMap,
+                  bool removeObject, bool removeTool)
   {
     return _error("apply boolean operator");
   }
   bool
-  booleanUnion(int tag, const std::vector<std::pair<int, int> > &objectDimTags,
-               const std::vector<std::pair<int, int> > &toolDimTags,
-               std::vector<std::pair<int, int> > &outDimTags,
-               std::vector<std::vector<std::pair<int, int> > > &outDimTagsMap,
+  booleanUnion(int tag, const std::vector<std::pair<int, int>> &objectDimTags,
+               const std::vector<std::pair<int, int>> &toolDimTags,
+               std::vector<std::pair<int, int>> &outDimTags,
+               std::vector<std::vector<std::pair<int, int>>> &outDimTagsMap,
                bool removeObject, bool removeTool)
   {
     return _error("apply boolean union");
   }
   bool booleanIntersection(
-    int tag, const std::vector<std::pair<int, int> > &objectDimTags,
-    const std::vector<std::pair<int, int> > &toolDimTags,
-    std::vector<std::pair<int, int> > &outDimTags,
-    std::vector<std::vector<std::pair<int, int> > > &outDimTagsMap,
+    int tag, const std::vector<std::pair<int, int>> &objectDimTags,
+    const std::vector<std::pair<int, int>> &toolDimTags,
+    std::vector<std::pair<int, int>> &outDimTags,
+    std::vector<std::vector<std::pair<int, int>>> &outDimTagsMap,
     bool removeObject, bool removeTool)
   {
     return _error("apply boolean intersection");
   }
   bool booleanDifference(
-    int tag, const std::vector<std::pair<int, int> > &objectDimTags,
-    const std::vector<std::pair<int, int> > &toolDimTags,
-    std::vector<std::pair<int, int> > &outDimTags,
-    std::vector<std::vector<std::pair<int, int> > > &outDimTagsMap,
+    int tag, const std::vector<std::pair<int, int>> &objectDimTags,
+    const std::vector<std::pair<int, int>> &toolDimTags,
+    std::vector<std::pair<int, int>> &outDimTags,
+    std::vector<std::vector<std::pair<int, int>>> &outDimTagsMap,
     bool removeObject, bool removeTool)
   {
     return _error("apply boolean difference");
   }
-  bool booleanFragments(
-    int tag, const std::vector<std::pair<int, int> > &objectDimTags,
-    const std::vector<std::pair<int, int> > &toolDimTags,
-    std::vector<std::pair<int, int> > &outDimTags,
-    std::vector<std::vector<std::pair<int, int> > > &outDimTagsMap,
-    bool removeObject, bool removeTool)
+  bool
+  booleanFragments(int tag,
+                   const std::vector<std::pair<int, int>> &objectDimTags,
+                   const std::vector<std::pair<int, int>> &toolDimTags,
+                   std::vector<std::pair<int, int>> &outDimTags,
+                   std::vector<std::vector<std::pair<int, int>>> &outDimTagsMap,
+                   bool removeObject, bool removeTool)
   {
     return _error("apply boolean fragments");
   }
@@ -795,56 +788,56 @@ public:
   {
     return _error("merge vertices");
   }
-  bool translate(const std::vector<std::pair<int, int> > &inDimTags, double dx,
+  bool translate(const std::vector<std::pair<int, int>> &inDimTags, double dx,
                  double dy, double dz)
   {
     return _error("apply translation");
   }
-  bool rotate(const std::vector<std::pair<int, int> > &inDimTags, double x,
+  bool rotate(const std::vector<std::pair<int, int>> &inDimTags, double x,
               double y, double z, double ax, double ay, double az, double angle)
   {
     return _error("apply rotation");
   }
-  bool dilate(const std::vector<std::pair<int, int> > &inDimTags, double x,
+  bool dilate(const std::vector<std::pair<int, int>> &inDimTags, double x,
               double y, double z, double a, double b, double c)
   {
     return _error("apply dilatation");
   }
-  bool symmetry(const std::vector<std::pair<int, int> > &inDimTags, double a,
+  bool symmetry(const std::vector<std::pair<int, int>> &inDimTags, double a,
                 double b, double c, double d)
   {
     return _error("apply symmetry");
   }
-  bool affine(const std::vector<std::pair<int, int> > &inDimTags,
+  bool affine(const std::vector<std::pair<int, int>> &inDimTags,
               const std::vector<double> &mat)
   {
     return _error("apply affine transform");
   }
-  bool copy(const std::vector<std::pair<int, int> > &inDimTags,
-            std::vector<std::pair<int, int> > &outDimTags)
+  bool copy(const std::vector<std::pair<int, int>> &inDimTags,
+            std::vector<std::pair<int, int>> &outDimTags)
   {
     return _error("copy shape");
   }
   bool remove(int dim, int tag, bool recursive = false) { return false; }
-  bool remove(const std::vector<std::pair<int, int> > &dimTags,
+  bool remove(const std::vector<std::pair<int, int>> &dimTags,
               bool recursive = false)
   {
     return false;
   }
   bool importShapes(const std::string &fileName, bool highestDimOnly,
-                    std::vector<std::pair<int, int> > &outDimTags,
+                    std::vector<std::pair<int, int>> &outDimTags,
                     const std::string &format = "")
   {
     return _error("import shape");
   }
-  bool healShapes(const std::vector<std::pair<int, int> > &inDimTags,
-                  std::vector<std::pair<int, int> > &outDimTags,
+  bool healShapes(const std::vector<std::pair<int, int>> &inDimTags,
+                  std::vector<std::pair<int, int>> &outDimTags,
                   double tolerance, bool fixDegenerated, bool fixSmallEdges,
                   bool fixSmallFaces, bool sewFaces, bool makeSolids)
   {
     return _error("heal shapes");
   }
-  bool convertToNURBS(const std::vector<std::pair<int, int> > &dimTags)
+  bool convertToNURBS(const std::vector<std::pair<int, int>> &dimTags)
   {
     return _error("convert to NURBS");
   }
@@ -855,7 +848,7 @@ public:
   {
     return _error("export shape");
   }
-  bool getEntities(std::vector<std::pair<int, int> > &dimTags, int dim)
+  bool getEntities(std::vector<std::pair<int, int>> &dimTags, int dim)
   {
     return false;
   }
@@ -867,18 +860,18 @@ public:
   }
   bool getEntitiesInBoundingBox(double xmin, double ymin, double zmin,
                                 double xmax, double ymax, double zmax,
-                                std::vector<std::pair<int, int> > &dimTags,
+                                std::vector<std::pair<int, int>> &dimTags,
                                 int dim)
   {
     return false;
   }
   bool getCurveLoops(int surfaceTag, std::vector<int> &curveLoopTags,
-                     std::vector<std::vector<int> > &curveTags)
+                     std::vector<std::vector<int>> &curveTags)
   {
     return false;
   }
   bool getSurfaceLoops(int volumeTag, std::vector<int> &surfaceLoopTags,
-                       std::vector<std::vector<int> > &surfaceTags)
+                       std::vector<std::vector<int>> &surfaceTags)
   {
     return false;
   }
@@ -891,11 +884,9 @@ public:
   {
     return false;
   }
-  bool getDistance(int dim1, int tag1,
-                     int dim2, int tag2,
-                     double &distance,
-                     double &x1, double &y1, double &z1,
-                     double &x2, double &y2, double &z2)
+  bool getDistance(int dim1, int tag1, int dim2, int tag2, double &distance,
+                   double &x1, double &y1, double &z1, double &x2, double &y2,
+                   double &z2)
   {
     return -1;
   }
