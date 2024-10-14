@@ -3745,6 +3745,7 @@ bool OCC_Internals::offsetCurve(const int curveLoopTag, double offset,
 class OCCBooleanProgress : public Message_ProgressIndicator {
 private:
   std::string _name;
+
 public:
   OCCBooleanProgress(std::string name) : _name(name)
   {
@@ -3972,7 +3973,7 @@ bool OCC_Internals::booleanOperator(
       }
     } break;
 
-    // TODO: implement OCC_Internals::Section:
+      // TODO: implement OCC_Internals::Section:
 
     case OCC_Internals::Fragments:
     default: {
@@ -4129,11 +4130,10 @@ bool OCC_Internals::booleanOperator(
 
   outDimTags.clear();
   for(auto v : outDimTagsMap)
-    for(auto e : v)
-      outDimTags.push_back(e);
+    for(auto e : v) outDimTags.push_back(e);
   // keep the ordering but remove duplicates - maybe we should leave them?
   std::set<std::pair<int, int>> s;
-  for(auto it = outDimTags.begin(); it != outDimTags.end(); ) {
+  for(auto it = outDimTags.begin(); it != outDimTags.end();) {
     if(s.find(*it) == s.end()) {
       s.insert(*it);
       it++;
@@ -5162,6 +5162,16 @@ bool OCC_Internals::getEntities(std::vector<std::pair<int, int>> &dimTags,
       dimTags.push_back(std::make_pair(d, exp.Key()));
   }
   return true;
+}
+
+TopoDS_Face OCC_Internals::getTopoDSFace(const int tag)
+{
+  return TopoDS::Face(_find(2, tag));
+}
+
+TopoDS_Shape OCC_Internals::getTopoDSShape(const int dim, const int tag)
+{
+  return _find(2, tag);
 }
 
 bool OCC_Internals::getVertex(int tag, double &x, double &y, double &z)
