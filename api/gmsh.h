@@ -30,7 +30,8 @@
 #include <utility>
 #include <functional>
 
-#include <TopoDS_Face.hxx>
+// Support using both OpenCASCADE 7.7.x and 7.8.x
+#include <TopoDS.hxx>
 
 #define GMSH_API_VERSION "4.14.0"
 #define GMSH_API_VERSION_MAJOR 4
