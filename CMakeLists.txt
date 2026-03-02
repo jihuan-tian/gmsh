@@ -5,13 +5,16 @@
 
 cmake_minimum_required(VERSION 3.3 FATAL_ERROR)
 
-# if CMAKE_BUILD_TYPE is specified use it; otherwise set the default
-# build type to "RelWithDebInfo" ("-O2 -g" with gcc) prior to calling
-# project()
+# if CMAKE_BUILD_TYPE is specified use it; otherwise set the default build type
+# to "RelWithDebInfo" ("-O2 -g" with gcc) prior to calling project()
 if(DEFINED CMAKE_BUILD_TYPE)
-  set(CMAKE_BUILD_TYPE ${CMAKE_BUILD_TYPE} CACHE STRING "Choose build type")
+  set(CMAKE_BUILD_TYPE
+      ${CMAKE_BUILD_TYPE}
+      CACHE STRING "Choose build type")
 else()
-  set(CMAKE_BUILD_TYPE RelWithDebInfo CACHE STRING "Choose build type")
+  set(CMAKE_BUILD_TYPE
+      RelWithDebInfo
+      CACHE STRING "Choose build type")
 endif()
 
 project(gmsh CXX C)
@@ -24,29 +27,38 @@ set(CMAKE_C_STANDARD 99)
 # this variable controls the default value of the options which are normally set
 # to ON (useful if you want to configure a minimal version of Gmsh: e.g. "cmake
 # -DDEFAULT=0 -DENABLE_POST=1 -DENABLE_PARSER=1")
-set(DEFAULT ON CACHE INTERNAL "Default value for enabled-by-default options")
+set(DEFAULT
+    ON
+    CACHE INTERNAL "Default value for enabled-by-default options")
 
 macro(opt OPTION HELP VALUE)
   option(ENABLE_${OPTION} ${HELP} ${VALUE})
-  set(OPT_TEXI "${OPT_TEXI}\n@item ENABLE_${OPTION}\n${HELP} (default: ${VALUE})")
+  set(OPT_TEXI
+      "${OPT_TEXI}\n@item ENABLE_${OPTION}\n${HELP} (default: ${VALUE})")
 endmacro()
 
 opt(3M "Enable proprietary 3M extension" OFF)
 opt(ALGLIB "Enable ALGLIB (used by some mesh optimizers)" ${DEFAULT})
 opt(ANN "Enable ANN (used for fast point search in mesh/post)" ${DEFAULT})
 opt(BAMG "Enable Bamg 2D anisotropic mesh generator" ${DEFAULT})
-opt(BLAS_LAPACK "Enable BLAS/Lapack for linear algebra (if Eigen if disabled)" OFF)
-opt(BLOSSOM "Enable Blossom algorithm (needed for full quad meshing)" ${DEFAULT})
+opt(BLAS_LAPACK "Enable BLAS/Lapack for linear algebra (if Eigen if disabled)"
+    OFF)
+opt(BLOSSOM "Enable Blossom algorithm (needed for full quad meshing)"
+    ${DEFAULT})
 opt(BUILD_LIB "Enable 'lib' target for building static Gmsh library" OFF)
 opt(BUILD_SHARED "Enable 'shared' target for building shared Gmsh library" OFF)
-opt(BUILD_DYNAMIC "Enable dynamic Gmsh executable (linked with shared library)" OFF)
+opt(BUILD_DYNAMIC "Enable dynamic Gmsh executable (linked with shared library)"
+    OFF)
 opt(BUILD_ANDROID "Enable Android NDK library target (experimental)" OFF)
 opt(BUILD_IOS "Enable iOS library target (experimental)" OFF)
 opt(CGNS "Enable CGNS import/export (experimental)" ${DEFAULT})
-opt(CGNS_CPEX0045 "Enable high-order CGNS import/export following CPEX0045 (experimental)" OFF)
+opt(CGNS_CPEX0045
+    "Enable high-order CGNS import/export following CPEX0045 (experimental)"
+    OFF)
 opt(CAIRO "Enable Cairo to render fonts (experimental)" ${DEFAULT})
 opt(PROFILE "Enable profiling compiler flags" OFF)
-opt(DINTEGRATION "Enable discrete integration (needed for levelsets)" ${DEFAULT})
+opt(DINTEGRATION "Enable discrete integration (needed for levelsets)"
+    ${DEFAULT})
 opt(DOMHEX "Enable experimental DOMHEX code" ${DEFAULT})
 opt(EIGEN "Enable Eigen for linear algebra (instead of Blas/Lapack)" ON)
 opt(FLTK "Enable FLTK graphical user interface (requires mesh/post)" ${DEFAULT})
@@ -57,7 +69,8 @@ opt(GMP "Enable GMP for Kbipack (advanced)" ON)
 opt(GRAPHICS "Enable building graphics lib even without GUI (advanced)" OFF)
 opt(HXT "Enable HXT library (for reparametrization and meshing)" ${DEFAULT})
 opt(KBIPACK "Enable Kbipack (neeeded by homology solver)" ${DEFAULT})
-opt(MATHEX "Enable Mathex expression parser (used by plugins and options)" ${DEFAULT})
+opt(MATHEX "Enable Mathex expression parser (used by plugins and options)"
+    ${DEFAULT})
 opt(MED "Enable MED mesh and post file formats" ${DEFAULT})
 opt(MESH "Enable mesh module" ${DEFAULT})
 opt(MESQUITE "Enable mesquite" ${DEFAULT})
@@ -72,8 +85,11 @@ opt(NII2MESH "Enable 3D voxel image to a triangulated mesh" ${DEFAULT})
 opt(NUMPY "Enable fullMatrix and numpy array conversion for private API" OFF)
 opt(PETSC4PY "Enable petsc4py wrappers for petsc matrices for private API" OFF)
 opt(OCC "Enable OpenCASCADE CAD kernel" ${DEFAULT})
-opt(OCC_CAF "Enable OpenCASCADE CAF module (for STEP/IGES attributes)" ${DEFAULT})
-opt(OCC_STATIC "Link OpenCASCADE static instead of dynamic libraries (requires ENABLE_OCC)" OFF)
+opt(OCC_CAF "Enable OpenCASCADE CAF module (for STEP/IGES attributes)"
+    ${DEFAULT})
+opt(OCC_STATIC
+    "Link OpenCASCADE static instead of dynamic libraries (requires ENABLE_OCC)"
+    OFF)
 opt(OCC_TBB "Add TBB libraries in list of OCC libraries" OFF)
 opt(ONELAB "Enable ONELAB solver interface" ${DEFAULT})
 opt(ONELAB_METAMODEL "Enable ONELAB metamodels (experimental)" ${DEFAULT})
@@ -82,7 +98,8 @@ opt(OPENMP "Enable OpenMP" ${DEFAULT})
 opt(OPTHOM "Enable high-order mesh optimization tools" ${DEFAULT})
 opt(OS_SPECIFIC_INSTALL "Enable OS-specific (e.g. app bundle) installation" OFF)
 opt(OSMESA "Enable OSMesa for offscreen rendering (experimental)" OFF)
-opt(P4EST "Enable p4est for enabling automatic mesh size field (experimental)" OFF)
+opt(P4EST "Enable p4est for enabling automatic mesh size field (experimental)"
+    OFF)
 opt(PACKAGE_STRIP "Strip symbols in install packages to reduce install size" ON)
 opt(PARSER "Enable GEO file parser (required for .geo/.pos scripts)" ${DEFAULT})
 opt(PETSC "Enable PETSc linear solvers (required for SLEPc)" OFF)
@@ -96,18 +113,26 @@ opt(QUADTRI "Enable QuadTri structured meshing extensions" ${DEFAULT})
 opt(REVOROPT "Enable Revoropt (used for CVT remeshing)" OFF)
 opt(RPATH "Use RPATH in dynamically linked targets" ON)
 opt(SLEPC "Enable SLEPc eigensolvers" OFF)
-opt(SOLVER "Enable built-in finite element solvers (required for reparametrization)" ${DEFAULT})
-opt(SYSTEM_CONTRIB "Use system versions of contrib libraries, when possible" OFF)
-opt(TCMALLOC "Enable libtcmalloc (fast malloc that does not release memory)" OFF)
+opt(SOLVER
+    "Enable built-in finite element solvers (required for reparametrization)"
+    ${DEFAULT})
+opt(SYSTEM_CONTRIB "Use system versions of contrib libraries, when possible"
+    OFF)
+opt(TCMALLOC "Enable libtcmalloc (fast malloc that does not release memory)"
+    OFF)
 opt(TESTS "Enable tests" ${DEFAULT})
 opt(TINYXML2 "Enable TinyXML2 parser (used by XAO reader)" ${DEFAULT})
 opt(TOUCHBAR "Enable Apple Touch bar" ${DEFAULT})
 opt(UNTANGLE "Enable 2D and 3D UNTANGLER" ${DEFAULT})
-opt(VISUDEV "Enable additional visualization capabilities for development purposes" OFF)
+opt(VISUDEV
+    "Enable additional visualization capabilities for development purposes" OFF)
 opt(VOROPP "Enable voro++ (for hex meshing, experimental)" ${DEFAULT})
-opt(WINSLOWUNTANGLER "Enable WinslowUntangler extensions (requires ALGLIB)" ${DEFAULT})
+opt(WINSLOWUNTANGLER "Enable WinslowUntangler extensions (requires ALGLIB)"
+    ${DEFAULT})
 opt(WRAP_JAVA "Generate SWIG Java wrappers for private API" OFF)
-opt(WRAP_PYTHON "Generate SWIG Python wrappers for private API (not used by public API)" OFF)
+opt(WRAP_PYTHON
+    "Generate SWIG Python wrappers for private API (not used by public API)"
+    OFF)
 opt(ZIPPER "Enable Zip file compression/decompression" OFF)
 
 set(GMSH_MAJOR_VERSION 4)
@@ -122,10 +147,12 @@ set(GMSH_EXTRA_VERSION_ORIG ${GMSH_EXTRA_VERSION})
 if(NOT GMSH_RELEASE)
   find_package(Git)
   if(GIT_FOUND)
-    execute_process(COMMAND ${GIT_EXECUTABLE} log -1 --format=%h
-                    WORKING_DIRECTORY ${CMAKE_SOURCE_DIR} ERROR_QUIET
-                    OUTPUT_VARIABLE GIT_COMMIT_HASH
-                    OUTPUT_STRIP_TRAILING_WHITESPACE)
+    execute_process(
+      COMMAND ${GIT_EXECUTABLE} log -1 --format=%h
+      WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+      ERROR_QUIET
+      OUTPUT_VARIABLE GIT_COMMIT_HASH
+      OUTPUT_STRIP_TRAILING_WHITESPACE)
   endif()
   if(GIT_COMMIT_HASH)
     message(STATUS "Found git hash ${GIT_COMMIT_HASH}")
@@ -134,7 +161,8 @@ if(NOT GMSH_RELEASE)
     message(STATUS "Could not find git hash")
     set(GMSH_EXTRA_VERSION "${GMSH_EXTRA_VERSION}-git")
   endif()
-  set(GMSH_EXTRA_VERSION_TEXI "${GMSH_EXTRA_VERSION_TEXI} (development version)")
+  set(GMSH_EXTRA_VERSION_TEXI
+      "${GMSH_EXTRA_VERSION_TEXI} (development version)")
 endif()
 
 set(GMSH_SHORT_VERSION
@@ -145,7 +173,8 @@ set(GMSH_SHORT_LICENSE "GNU General Public License")
 set(GMSH_GITLAB_PREFIX "https://gitlab.onelab.info/gmsh/gmsh")
 if(GMSH_RELEASE)
   string(REPLACE "\." "_" GMSH_SHORT_VERSION_ ${GMSH_SHORT_VERSION})
-  set(GMSH_GITLAB_PREFIX "${GMSH_GITLAB_PREFIX}/blob/gmsh_${GMSH_SHORT_VERSION_}")
+  set(GMSH_GITLAB_PREFIX
+      "${GMSH_GITLAB_PREFIX}/blob/gmsh_${GMSH_SHORT_VERSION_}")
 else()
   set(GMSH_GITLAB_PREFIX "${GMSH_GITLAB_PREFIX}/blob/master")
 endif()
@@ -153,24 +182,46 @@ endif()
 set(GMSH_API api/gmsh.h api/gmshc.h api/gmsh.h_cwrap api/gmsh.f90)
 
 if(ENABLE_PRIVATE_API)
-  message(WARNING "The private API is unsupported and undocumented. It is meant "
-          "for expert Gmsh developers, not for regular Gmsh users, who should rely "
-          "on the stable public API (gmsh/api) instead.")
-  file(GLOB_RECURSE HEADERS src/common/*.h src/numeric/*.h src/numeric/*.hpp
-       src/geo/*.h src/mesh/*.h src/solver/*.h src/post/*.h src/plugin/*.h
-       src/graphics/*.h contrib/kbipack/*.h contrib/DiscreteIntegration/*.h
-       contrib/HighOrderMeshOptimizer/*.h contrib/MeshOptimizer/*.h
-       contrib/MeshQualityOptimizer/*.h)
-  set(GMSH_PRIVATE_API ${CMAKE_CURRENT_BINARY_DIR}/src/common/GmshConfig.h
+  message(
+    WARNING
+      "The private API is unsupported and undocumented. It is meant "
+      "for expert Gmsh developers, not for regular Gmsh users, who should rely "
+      "on the stable public API (gmsh/api) instead.")
+  file(
+    GLOB_RECURSE
+    HEADERS
+    src/common/*.h
+    src/numeric/*.h
+    src/numeric/*.hpp
+    src/geo/*.h
+    src/mesh/*.h
+    src/solver/*.h
+    src/post/*.h
+    src/plugin/*.h
+    src/graphics/*.h
+    contrib/kbipack/*.h
+    contrib/DiscreteIntegration/*.h
+    contrib/HighOrderMeshOptimizer/*.h
+    contrib/MeshOptimizer/*.h
+    contrib/MeshQualityOptimizer/*.h)
+  set(GMSH_PRIVATE_API
+      ${CMAKE_CURRENT_BINARY_DIR}/src/common/GmshConfig.h
       ${CMAKE_CURRENT_BINARY_DIR}/src/common/GmshVersion.h ${HEADERS})
-  get_property(IAMCHILD DIRECTORY PROPERTY PARENT_DIRECTORY)
+  get_property(
+    IAMCHILD
+    DIRECTORY
+    PROPERTY PARENT_DIRECTORY)
   if(IAMCHILD)
-    set(GMSH_PRIVATE_API ${GMSH_PRIVATE_API} PARENT_SCOPE)
+    set(GMSH_PRIVATE_API
+        ${GMSH_PRIVATE_API}
+        PARENT_SCOPE)
   endif()
   if(ENABLE_WRAP_PYTHON OR ENABLE_WRAP_JAVA)
     set(ENABLE_BUILD_DYNAMIC ON)
-    message(WARNING "SWIG wrappers for the private API are unsupported and "
-            "undocumented. The stable public Python API does not required SWIG.")
+    message(
+      WARNING
+        "SWIG wrappers for the private API are unsupported and "
+        "undocumented. The stable public Python API does not required SWIG.")
   endif()
 endif()
 
@@ -181,8 +232,10 @@ set(GMSH_JL api/gmsh.jl)
 if(${CMAKE_MAJOR_VERSION} GREATER 2)
   string(TIMESTAMP DATE "%Y%m%d")
 else()
-  execute_process(COMMAND date "+%Y%m%d" OUTPUT_VARIABLE DATE
-                  OUTPUT_STRIP_TRAILING_WHITESPACE)
+  execute_process(
+    COMMAND date "+%Y%m%d"
+    OUTPUT_VARIABLE DATE
+    OUTPUT_STRIP_TRAILING_WHITESPACE)
 endif()
 
 if(NOT DATE)
@@ -191,8 +244,10 @@ endif()
 set(GMSH_DATE "${DATE}")
 
 if(NOT GMSH_HOST)
-  execute_process(COMMAND hostname OUTPUT_VARIABLE HOST
-                  OUTPUT_STRIP_TRAILING_WHITESPACE)
+  execute_process(
+    COMMAND hostname
+    OUTPUT_VARIABLE HOST
+    OUTPUT_STRIP_TRAILING_WHITESPACE)
   if(NOT HOST)
     set(HOST "unknown")
   endif()
@@ -200,8 +255,10 @@ if(NOT GMSH_HOST)
 endif()
 
 if(NOT GMSH_PACKAGER)
-  execute_process(COMMAND whoami OUTPUT_VARIABLE PACKAGER
-                  OUTPUT_STRIP_TRAILING_WHITESPACE)
+  execute_process(
+    COMMAND whoami
+    OUTPUT_VARIABLE PACKAGER
+    OUTPUT_STRIP_TRAILING_WHITESPACE)
   if(NOT PACKAGER)
     set(PACKAGER "unknown")
   endif()
@@ -215,23 +272,31 @@ if(APPLE)
   else()
     set(GMSH_OS "MacOSX")
   endif()
-  # build universal binary
-  #SET(CMAKE_OSX_ARCHITECTURES "x86_64;arm64" CACHE STRING "Build architectures for macOS" FORCE)
+  # build universal binary SET(CMAKE_OSX_ARCHITECTURES "x86_64;arm64" CACHE
+  # STRING "Build architectures for macOS" FORCE)
 elseif(CYGWIN OR MSYS)
   # detect if we use the MinGW compilers on Cygwin - if we do, handle the build
   # as a pure Windows build and make cmake find pure Windows import libraries
   # (.lib)
-  if(CMAKE_CXX_COMPILER_ID MATCHES "GNU" OR
-     CMAKE_CXX_COMPILER_ID MATCHES "Clang")
-    execute_process(COMMAND ${CMAKE_CXX_COMPILER} -dumpmachine
-                    OUTPUT_VARIABLE CXX_COMPILER_MACHINE
-                    OUTPUT_STRIP_TRAILING_WHITESPACE)
+  if(CMAKE_CXX_COMPILER_ID MATCHES "GNU" OR CMAKE_CXX_COMPILER_ID MATCHES
+                                            "Clang")
+    execute_process(
+      COMMAND ${CMAKE_CXX_COMPILER} -dumpmachine
+      OUTPUT_VARIABLE CXX_COMPILER_MACHINE
+      OUTPUT_STRIP_TRAILING_WHITESPACE)
     if(CXX_COMPILER_MACHINE MATCHES "mingw")
       set(GMSH_OS "Windows")
       set(WIN32 1)
       add_definitions(-DWIN32)
       set(CMAKE_FIND_LIBRARY_PREFIXES "lib" "")
-      set(CMAKE_FIND_LIBRARY_SUFFIXES ".a" ".so" ".lib" ".LIB" ".dll" ".DLL" ".dll.a")
+      set(CMAKE_FIND_LIBRARY_SUFFIXES
+          ".a"
+          ".so"
+          ".lib"
+          ".LIB"
+          ".dll"
+          ".DLL"
+          ".dll.a")
     endif()
   endif()
 endif()
@@ -289,9 +354,10 @@ if(ENABLE_RPATH)
   # directories outside the build tree to the install RPATH
   set(CMAKE_INSTALL_RPATH_USE_LINK_PATH TRUE)
 
-  # the RPATH to be used when installing, but only if it's not a system directory
-  list(FIND CMAKE_PLATFORM_IMPLICIT_LINK_DIRECTORIES "${CMAKE_INSTALL_PREFIX}/lib"
-       isSystemDir)
+  # the RPATH to be used when installing, but only if it's not a system
+  # directory
+  list(FIND CMAKE_PLATFORM_IMPLICIT_LINK_DIRECTORIES
+       "${CMAKE_INSTALL_PREFIX}/lib" isSystemDir)
   if("${isSystemDir}" STREQUAL "-1")
     if(APPLE)
       set(CMAKE_INSTALL_RPATH "@executable_path/../lib")
@@ -307,11 +373,18 @@ endif()
 if(MSVC)
   # remove annoying warning about bool/int cast performance
   set(GMSH_CONFIG_PRAGMAS "#pragma warning(disable:4800 4244 4267)")
-  foreach(VAR
-          CMAKE_CXX_FLAGS CMAKE_CXX_FLAGS_DEBUG CMAKE_CXX_FLAGS_RELEASE
-          CMAKE_CXX_FLAGS_MINSIZEREL CMAKE_CXX_FLAGS_RELWITHDEBINFO
-          CMAKE_C_FLAGS CMAKE_C_FLAGS_DEBUG CMAKE_C_FLAGS_RELEASE
-          CMAKE_C_FLAGS_MINSIZEREL CMAKE_C_FLAGS_RELWITHDEBINFO)
+  foreach(
+    VAR
+    CMAKE_CXX_FLAGS
+    CMAKE_CXX_FLAGS_DEBUG
+    CMAKE_CXX_FLAGS_RELEASE
+    CMAKE_CXX_FLAGS_MINSIZEREL
+    CMAKE_CXX_FLAGS_RELWITHDEBINFO
+    CMAKE_C_FLAGS
+    CMAKE_C_FLAGS_DEBUG
+    CMAKE_C_FLAGS_RELEASE
+    CMAKE_C_FLAGS_MINSIZEREL
+    CMAKE_C_FLAGS_RELWITHDEBINFO)
     if(ENABLE_MSVC_STATIC_RUNTIME AND ${VAR} MATCHES "/MD")
       string(REGEX REPLACE "/MD" "/MT" ${VAR} "${${VAR}}")
     endif()
@@ -322,8 +395,8 @@ if(MSVC)
   if(ENABLE_PRIVATE_API)
     if(ENABLE_BUILD_DYNAMIC OR ENABLE_BUILD_SHARED)
       # automatically export .def file with all symbols (requires CMake 3.4);
-      # depending on the compiling options this might lead to more than 64k export
-      # symbols; just trim the .def file to keep the ones you need
+      # depending on the compiling options this might lead to more than 64k
+      # export symbols; just trim the .def file to keep the ones you need
       set(CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS TRUE)
     endif()
   endif()
@@ -332,7 +405,8 @@ endif()
 # reduce memory usage of GCC on 32 bit systems
 if(NOT HAVE_64BIT_SIZE_T AND CMAKE_CXX_COMPILER_ID MATCHES "GNU")
   set(CMAKE_CXX_FLAGS
-      "${CMAKE_CXX_FLAGS} --param ggc-min-expand=1 --param ggc-min-heapsize=512000")
+      "${CMAKE_CXX_FLAGS} --param ggc-min-expand=1 --param ggc-min-heapsize=512000"
+  )
 endif()
 
 if(ENABLE_OPENMP)
@@ -348,7 +422,8 @@ if(ENABLE_OPENMP)
     set(CMAKE_C_FLAGS
         "${CMAKE_C_FLAGS} -Xpreprocessor -fopenmp -I/opt/local/include/libomp")
     set(CMAKE_CXX_FLAGS
-        "${CMAKE_CXX_FLAGS} -Xpreprocessor -fopenmp -I/opt/local/include/libomp")
+        "${CMAKE_CXX_FLAGS} -Xpreprocessor -fopenmp -I/opt/local/include/libomp"
+    )
     list(APPEND EXTERNAL_LIBRARIES "-L/opt/local/lib/libomp -lomp")
   elseif(APPLE AND EXISTS "/usr/local/lib/libomp.dylib")
     # official Apple compiler with homebrew's libomp on Intel
@@ -360,11 +435,14 @@ if(ENABLE_OPENMP)
     # official Apple compiler with homebrew's libomp on M processors
     set_config_option(HAVE_OPENMP "OpenMP[Homebrew]")
     set(CMAKE_C_FLAGS
-        "${CMAKE_C_FLAGS} -Xpreprocessor -fopenmp -I/opt/homebrew/opt/libomp/include")
+        "${CMAKE_C_FLAGS} -Xpreprocessor -fopenmp -I/opt/homebrew/opt/libomp/include"
+    )
     set(CMAKE_CXX_FLAGS
-        "${CMAKE_CXX_FLAGS} -Xpreprocessor -fopenmp -I/opt/homebrew/opt/libomp/include")
+        "${CMAKE_CXX_FLAGS} -Xpreprocessor -fopenmp -I/opt/homebrew/opt/libomp/include"
+    )
     list(APPEND EXTERNAL_LIBRARIES "-L/opt/homebrew/opt/libomp/lib -lomp")
-  elseif(${CMAKE_SYSTEM_NAME} MATCHES "Linux" AND EXISTS "/usr/local/lib64/libgomp.a")
+  elseif(${CMAKE_SYSTEM_NAME} MATCHES "Linux" AND EXISTS
+                                                  "/usr/local/lib64/libgomp.a")
     # custom static openmp for official linux builds
     set_config_option(HAVE_OPENMP "OpenMP[static]")
     set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -Xpreprocessor -fopenmp")
@@ -383,20 +461,24 @@ if(ENABLE_OPENACC)
 endif()
 
 if(ENABLE_PROFILE)
-    # Using the perf set of profiling tools doesn't work without the frame
-    # pointer and a common optimisation is to remove it
-    check_cxx_compiler_flag("-fno-omit-frame-pointer" FNOFP)
-    if(FNOFP)
-        set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fno-omit-frame-pointer")
-    endif()
+  # Using the perf set of profiling tools doesn't work without the frame pointer
+  # and a common optimisation is to remove it
+  check_cxx_compiler_flag("-fno-omit-frame-pointer" FNOFP)
+  if(FNOFP)
+    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fno-omit-frame-pointer")
+  endif()
 endif()
 
 macro(append_gmsh_src DIRNAME FILES)
   foreach(FILE ${FILES})
     list(APPEND LIST ${DIRNAME}/${FILE})
   endforeach()
-  set(GMSH_SRC ${GMSH_SRC};${LIST} PARENT_SCOPE)
-  set(GMSH_DIRS ${GMSH_DIRS};${DIRNAME} PARENT_SCOPE)
+  set(GMSH_SRC
+      ${GMSH_SRC};${LIST}
+      PARENT_SCOPE)
+  set(GMSH_DIRS
+      ${GMSH_DIRS};${DIRNAME}
+      PARENT_SCOPE)
 endmacro()
 
 macro(find_all_libraries VARNAME LISTNAME PATH SUFFIX)
@@ -406,7 +488,10 @@ macro(find_all_libraries VARNAME LISTNAME PATH SUFFIX)
     if("${PATH}" STREQUAL "")
       find_library(FOUND_LIB ${LIB} PATH_SUFFIXES ${SUFFIX})
     else()
-      find_library(FOUND_LIB ${LIB} PATHS ${PATH} NO_DEFAULT_PATH)
+      find_library(
+        FOUND_LIB ${LIB}
+        PATHS ${PATH}
+        NO_DEFAULT_PATH)
     endif()
     if(FOUND_LIB)
       list(APPEND ${VARNAME} ${FOUND_LIB})
@@ -423,7 +508,8 @@ macro(set_compile_flags LISTNAME FLAGS)
   foreach(FILE ${${LISTNAME}})
     get_source_file_property(PROP ${FILE} COMPILE_FLAGS)
     if(PROP)
-      set_source_files_properties(${FILE} PROPERTIES COMPILE_FLAGS "${PROP} ${FLAGS}")
+      set_source_files_properties(${FILE} PROPERTIES COMPILE_FLAGS
+                                                     "${PROP} ${FLAGS}")
     else()
       set_source_files_properties(${FILE} PROPERTIES COMPILE_FLAGS "${FLAGS}")
     endif()
@@ -432,7 +518,8 @@ endmacro()
 
 if(ENABLE_GEOMETRYCENTRAL)
   find_library(GEOMETRYCENTRAL_LIB NAMES geometry-central)
-  find_path(GEOMETRYCENTRAL_INC "surface/meshio.h" PATH_SUFFIXES geometrycentral)
+  find_path(GEOMETRYCENTRAL_INC "surface/meshio.h"
+            PATH_SUFFIXES geometrycentral)
   if(GEOMETRYCENTRAL_LIB AND GEOMETRYCENTRAL_INC)
     list(APPEND EXTERNAL_LIBRARIES ${GEOMETRYCENTRAL_LIB})
     list(APPEND EXTERNAL_INCLUDES ${GEOMETRYCENTRAL_INC})
@@ -473,7 +560,8 @@ if(NOT HAVE_EIGEN AND ENABLE_BLAS_LAPACK)
       # license, who can just download our precompiled "gmsh-dep" package)
       if(HAVE_64BIT_SIZE_T)
         set(MKL_PATH em64t/lib)
-        set(MKL_LIBS_REQUIRED libguide40 mkl_intel_lp64 mkl_intel_thread mkl_core)
+        set(MKL_LIBS_REQUIRED libguide40 mkl_intel_lp64 mkl_intel_thread
+                              mkl_core)
       else()
         set(MKL_PATH ia32/lib)
         set(MKL_LIBS_REQUIRED libguide40 mkl_intel_c mkl_intel_thread mkl_core)
@@ -497,7 +585,8 @@ if(NOT HAVE_EIGEN AND ENABLE_BLAS_LAPACK)
       else()
         set(MKL_PATH lib/32)
       endif()
-      set(MKL_LIBS_REQUIRED mkl_gf_lp64 iomp5 mkl_gnu_thread mkl_core guide pthread)
+      set(MKL_LIBS_REQUIRED mkl_gf_lp64 iomp5 mkl_gnu_thread mkl_core guide
+                            pthread)
       find_all_libraries(LAPACK_LIBRARIES MKL_LIBS_REQUIRED "" ${MKL_PATH})
       if(NOT LAPACK_LIBRARIES)
         # match lapack 9.0 on 64bit
@@ -636,13 +725,13 @@ if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/src/fltk AND ENABLE_FLTK)
       add_subdirectory(src/fltk)
       set_config_option(HAVE_FLTK "Fltk")
       message(STATUS "Using fltk-config script for Fltk " ${FLTK_VERSION})
-      execute_process(COMMAND ${FLTK_CONFIG_SCRIPT} --use-gl --use-images --includedir
-                      OUTPUT_VARIABLE FLTK_INCLUDE_DIR)
-      string(STRIP ${FLTK_INCLUDE_DIR} FLTK_INCLUDE_DIR)
+      # execute_process(COMMAND ${FLTK_CONFIG_SCRIPT} --use-gl --use-images
+      # --includedir OUTPUT_VARIABLE FLTK_INCLUDE_DIR) string(STRIP
+      # ${FLTK_INCLUDE_DIR} FLTK_INCLUDE_DIR)
       list(APPEND EXTERNAL_INCLUDES ${FLTK_INCLUDE_DIR})
-      execute_process(COMMAND ${FLTK_CONFIG_SCRIPT} --use-gl --use-images --ldflags
-                      OUTPUT_VARIABLE FLTK_LIBRARIES)
-      string(STRIP ${FLTK_LIBRARIES} FLTK_LIBRARIES)
+      # execute_process(COMMAND ${FLTK_CONFIG_SCRIPT} --use-gl --use-images
+      # --ldflags OUTPUT_VARIABLE FLTK_LIBRARIES) string(STRIP ${FLTK_LIBRARIES}
+      # FLTK_LIBRARIES)
     endif()
   endif()
   # then try the built-in FindFLTK module
@@ -669,8 +758,10 @@ if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/src/fltk AND ENABLE_FLTK)
   endif()
 endif()
 
-if(APPLE AND HAVE_FLTK AND ENABLE_TOUCHBAR)
-  STRING(REGEX MATCH "([0-9]+.[0-9]+)" OSX_SDK_VERSION "${CMAKE_OSX_SYSROOT}")
+if(APPLE
+   AND HAVE_FLTK
+   AND ENABLE_TOUCHBAR)
+  string(REGEX MATCH "([0-9]+.[0-9]+)" OSX_SDK_VERSION "${CMAKE_OSX_SYSROOT}")
   if(OSX_SDK_VERSION)
     if(${OSX_SDK_VERSION} VERSION_GREATER 10.11)
       set(GMSH_SRC ${GMSH_SRC};src/fltk/touchBar.mm)
@@ -700,7 +791,9 @@ if(ENABLE_BUILD_IOS)
 endif()
 
 if(HAVE_FLTK OR ENABLE_GRAPHICS)
-  if(NOT HAVE_POST OR NOT HAVE_PLUGINS OR NOT HAVE_ONELAB)
+  if(NOT HAVE_POST
+     OR NOT HAVE_PLUGINS
+     OR NOT HAVE_ONELAB)
     message(SEND_ERROR "Cannot compile GUI without Post, Plugin and ONELAB")
   endif()
 
@@ -727,8 +820,8 @@ if(HAVE_FLTK OR ENABLE_GRAPHICS)
     endif()
   endif()
 
-  if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/contrib/mpeg_encode AND
-     ENABLE_MPEG_ENCODE)
+  if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/contrib/mpeg_encode
+     AND ENABLE_MPEG_ENCODE)
     add_subdirectory(contrib/mpeg_encode)
     include_directories(contrib/mpeg_encode/headers)
     set_config_option(HAVE_MPEG_ENCODE "Mpeg")
@@ -763,7 +856,9 @@ endif()
 if(ENABLE_ANN)
   find_library(ANN_LIB ANN PATH_SUFFIXES lib)
   find_path(ANN_INC "ANN.h" PATH_SUFFIXES src include ANN)
-  if(ENABLE_SYSTEM_CONTRIB AND ANN_LIB AND ANN_INC)
+  if(ENABLE_SYSTEM_CONTRIB
+     AND ANN_LIB
+     AND ANN_INC)
     message(STATUS "Using system version of ANN")
     list(APPEND EXTERNAL_LIBRARIES ${ANN_LIB})
     list(APPEND EXTERNAL_INCLUDES ${ANN_INC})
@@ -778,7 +873,9 @@ endif()
 if(ENABLE_ALGLIB)
   find_library(ALGLIB_LIB alglib)
   find_path(ALGLIB_INC "stdafx.h" PATH_SUFFIXES libalglib)
-  if(ENABLE_SYSTEM_CONTRIB AND ALGLIB_LIB AND ALGLIB_INC)
+  if(ENABLE_SYSTEM_CONTRIB
+     AND ALGLIB_LIB
+     AND ALGLIB_INC)
     list(APPEND EXTERNAL_LIBRARIES ${ALGLIB_LIB})
     list(APPEND EXTERNAL_INCLUDES ${ALGLIB_INC})
     set_config_option(HAVE_ALGLIB "ALGLIB")
@@ -793,14 +890,14 @@ if(HAVE_FLTK AND ENABLE_CAIRO)
   find_library(CAIRO_LIB cairo)
   find_path(CAIRO_INC "cairo/cairo.h" PATH_SUFFIXES include)
   if(CAIRO_INC AND CAIRO_LIB)
-     set_config_option(HAVE_CAIRO "Cairo")
-     list(APPEND EXTERNAL_LIBRARIES ${CAIRO_LIB})
-     list(APPEND EXTERNAL_INCLUDES ${CAIRO_INC})
+    set_config_option(HAVE_CAIRO "Cairo")
+    list(APPEND EXTERNAL_LIBRARIES ${CAIRO_LIB})
+    list(APPEND EXTERNAL_INCLUDES ${CAIRO_INC})
   endif()
 endif()
 
-if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/contrib/DiscreteIntegration AND
-   ENABLE_DINTEGRATION)
+if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/contrib/DiscreteIntegration
+   AND ENABLE_DINTEGRATION)
   add_subdirectory(contrib/DiscreteIntegration)
   include_directories(contrib/DiscreteIntegration)
   set_config_option(HAVE_DINTEGRATION "DIntegration")
@@ -826,7 +923,9 @@ endif()
 if(ENABLE_MATHEX)
   find_library(MATHEX_LIB mathex PATH_SUFFIXES lib)
   find_path(MATHEX_INC "mathex.h" PATH_SUFFIXES src include)
-  if(ENABLE_SYSTEM_CONTRIB AND MATHEX_LIB AND MATHEX_INC)
+  if(ENABLE_SYSTEM_CONTRIB
+     AND MATHEX_LIB
+     AND MATHEX_INC)
     list(APPEND EXTERNAL_LIBRARIES ${MATHEX_LIB})
     list(APPEND EXTERNAL_INCLUDES ${MATHEX_INC})
     set_config_option(HAVE_MATHEX "MathEx")
@@ -840,7 +939,9 @@ endif()
 if(ENABLE_TINYXML2)
   find_library(TINYXML2_LIB tinyxml2 PATH_SUFFIXES lib)
   find_path(TINYXML2_INC "tinyxml2.h" PATH_SUFFIXES src include)
-  if(ENABLE_SYSTEM_CONTRIB AND TINYXML2_LIB AND TINYXML2_INC)
+  if(ENABLE_SYSTEM_CONTRIB
+     AND TINYXML2_LIB
+     AND TINYXML2_INC)
     list(APPEND EXTERNAL_LIBRARIES ${TINYXML2_LIB})
     list(APPEND EXTERNAL_INCLUDES ${TINYXML2_INC})
     set_config_option(HAVE_TINYXML2 "TinyXML2")
@@ -863,7 +964,6 @@ if(ENABLE_MPI)
   endif()
 endif()
 
-
 if(ENABLE_MESQUITE)
   find_library(MESQUITE_LIB mesquite)
   find_path(MESQUITE_INC "Mesquite.hpp" PATH_SUFFIXES src include)
@@ -877,7 +977,8 @@ endif()
 if(ENABLE_POPPLER)
   find_library(POPPLER_LIB poppler)
   find_library(POPPLER_CPP_LIB poppler-cpp)
-  find_path(POPPLER_INC "poppler/cpp/poppler-document.h" PATH_SUFFIXES src include)
+  find_path(POPPLER_INC "poppler/cpp/poppler-document.h" PATH_SUFFIXES src
+                                                                       include)
   if(POPPLER_LIB AND POPPLER_INC)
     set_config_option(HAVE_POPPLER "Poppler")
     list(APPEND EXTERNAL_LIBRARIES ${POPPLER_LIB})
@@ -890,7 +991,9 @@ if(ENABLE_P4EST)
   find_library(P4EST_LIB p4est)
   find_path(P4EST_INC "p4est.h" PATH_SUFFIXES src)
   find_library(SC_LIB sc)
-  if(P4EST_LIB AND P4EST_INC AND SC_LIB)
+  if(P4EST_LIB
+     AND P4EST_INC
+     AND SC_LIB)
     set_config_option(HAVE_P4EST "P4est")
     list(APPEND EXTERNAL_LIBRARIES ${P4EST_LIB} ${SC_LIB})
     list(APPEND EXTERNAL_INCLUDES ${P4EST_INC})
@@ -901,7 +1004,9 @@ if(HAVE_MESH OR HAVE_SOLVER)
   if(ENABLE_METIS)
     find_library(METIS_LIB metis PATH_SUFFIXES lib)
     find_path(METIS_INC "metis.h" PATH_SUFFIXES include)
-    if(ENABLE_SYSTEM_CONTRIB AND METIS_LIB AND METIS_INC)
+    if(ENABLE_SYSTEM_CONTRIB
+       AND METIS_LIB
+       AND METIS_INC)
       message(STATUS "Using system version of METIS")
       list(APPEND EXTERNAL_LIBRARIES ${METIS_LIB})
       list(APPEND EXTERNAL_INCLUDES ${METIS_INC})
@@ -924,7 +1029,9 @@ if(HAVE_MESH)
   if(ENABLE_VOROPP)
     find_library(VOROPP_LIB voro++)
     find_path(VOROPP_INC "voro++.hh" PATH_SUFFIXES voro++)
-    if(ENABLE_SYSTEM_CONTRIB AND VOROPP_LIB AND VOROPP_INC)
+    if(ENABLE_SYSTEM_CONTRIB
+       AND VOROPP_LIB
+       AND VOROPP_INC)
       message(STATUS "Using system version of voro++")
       list(APPEND EXTERNAL_LIBRARIES ${VOROPP_LIB})
       list(APPEND EXTERNAL_INCLUDES ${VOROPP_INC})
@@ -936,10 +1043,10 @@ if(HAVE_MESH)
     endif()
   endif()
 
-  if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/contrib/HighOrderMeshOptimizer AND
-     EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/contrib/MeshOptimizer AND
-     EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/contrib/MeshQualityOptimizer AND
-     ENABLE_OPTHOM)
+  if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/contrib/HighOrderMeshOptimizer
+     AND EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/contrib/MeshOptimizer
+     AND EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/contrib/MeshQualityOptimizer
+     AND ENABLE_OPTHOM)
     add_subdirectory(contrib/HighOrderMeshOptimizer)
     include_directories(contrib/HighOrderMeshOptimizer)
     add_subdirectory(contrib/MeshOptimizer)
@@ -1012,21 +1119,23 @@ if(HAVE_MESH)
     # do not use arithmetic contraction in predicates.c
     if(MSVC OR (CMAKE_C_COMPILER_ID STREQUAL "Intel" AND WIN32))
       set_source_files_properties(
-          "${CMAKE_CURRENT_SOURCE_DIR}/contrib/hxt/predicates/src/predicates.c"
-          PROPERTIES COMPILE_FLAGS "/fp:strict")
+        "${CMAKE_CURRENT_SOURCE_DIR}/contrib/hxt/predicates/src/predicates.c"
+        PROPERTIES COMPILE_FLAGS "/fp:strict")
     elseif(CMAKE_C_COMPILER_ID STREQUAL "Intel")
       set_source_files_properties(
-          "${CMAKE_CURRENT_SOURCE_DIR}/contrib/hxt/predicates/src/predicates.c"
-          PROPERTIES COMPILE_FLAGS "-fp-model strict")
+        "${CMAKE_CURRENT_SOURCE_DIR}/contrib/hxt/predicates/src/predicates.c"
+        PROPERTIES COMPILE_FLAGS "-fp-model strict")
     elseif(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
       set_source_files_properties(
-          "${CMAKE_CURRENT_SOURCE_DIR}/contrib/hxt/predicates/src/predicates.c"
-          PROPERTIES COMPILE_FLAGS  "-fno-unsafe-math-optimizations -ffp-contract=off")
+        "${CMAKE_CURRENT_SOURCE_DIR}/contrib/hxt/predicates/src/predicates.c"
+        PROPERTIES COMPILE_FLAGS
+                   "-fno-unsafe-math-optimizations -ffp-contract=off")
     else()
-      message(WARNING "Unknown compiler: make sure compiled functions from "
-              "predicates.c do not use extended double precision and follow "
-              "the IEEE754 standard. It is crucial for the robustness of "
-              "geometric predicates.")
+      message(
+        WARNING "Unknown compiler: make sure compiled functions from "
+                "predicates.c do not use extended double precision and follow "
+                "the IEEE754 standard. It is crucial for the robustness of "
+                "geometric predicates.")
     endif()
     if(MSVC)
       add_definitions(/bigobj)
@@ -1054,8 +1163,14 @@ if(ENABLE_MED OR ENABLE_CGNS)
     set(HDF5_LIB "${HDF5_C_LIBRARIES}")
     list(APPEND EXTERNAL_INCLUDES ${HDF5_INCLUDE_DIRS})
     if(ENABLE_MED)
-      find_library(MED_LIB medC HINTS ENV MED3HOME PATH_SUFFIXES lib)
-      find_path(MED_INC "med.h" HINTS ENV MED3HOME PATH_SUFFIXES include)
+      find_library(
+        MED_LIB medC
+        HINTS ENV MED3HOME
+        PATH_SUFFIXES lib)
+      find_path(
+        MED_INC "med.h"
+        HINTS ENV MED3HOME
+        PATH_SUFFIXES include)
       if(MED_LIB AND MED_INC)
         set_config_option(HAVE_MED "Med")
         list(APPEND EXTERNAL_LIBRARIES ${MED_LIB})
@@ -1063,8 +1178,14 @@ if(ENABLE_MED OR ENABLE_CGNS)
       endif()
     endif()
     if(ENABLE_CGNS)
-      find_library(CGNS_LIB cgns HINTS ENV CGNS_ROOT PATH_SUFFIXES lib)
-      find_path(CGNS_INC "cgnslib.h" HINTS ENV CGNS_ROOT PATH_SUFFIXES include)
+      find_library(
+        CGNS_LIB cgns
+        HINTS ENV CGNS_ROOT
+        PATH_SUFFIXES lib)
+      find_path(
+        CGNS_INC "cgnslib.h"
+        HINTS ENV CGNS_ROOT
+        PATH_SUFFIXES include)
       if(CGNS_LIB AND CGNS_INC)
         set_config_option(HAVE_LIBCGNS "Cgns")
         list(APPEND EXTERNAL_LIBRARIES ${CGNS_LIB})
@@ -1133,26 +1254,29 @@ if(HAVE_SOLVER)
     if(PETSC_VARIABLES)
       # try to find PETSC_CC_INCLUDES for PETSc >= 3.4
       string(REGEX MATCH "PETSC_CC_INCLUDES = [^\n\r]*" PETSC_PACKAGES_INCLUDES
-             ${PETSC_VARIABLES})
+                   ${PETSC_VARIABLES})
       if(PETSC_PACKAGES_INCLUDES)
         string(REPLACE "PETSC_CC_INCLUDES = " "" PETSC_PACKAGES_INCLUDES
-               ${PETSC_PACKAGES_INCLUDES})
+                       ${PETSC_PACKAGES_INCLUDES})
       else()
         # try to find PETSC_PACKAGES_INCLUDES in older versions
         list(APPEND EXTERNAL_INCLUDES ${ENV_PETSC_DIR}/include)
-        list(APPEND EXTERNAL_INCLUDES ${ENV_PETSC_DIR}/${ENV_PETSC_ARCH}/include)
-        string(REGEX MATCH "PACKAGES_INCLUDES = [^\n\r]*" PETSC_PACKAGES_INCLUDES
-               ${PETSC_VARIABLES})
+        list(APPEND EXTERNAL_INCLUDES
+             ${ENV_PETSC_DIR}/${ENV_PETSC_ARCH}/include)
+        string(REGEX MATCH "PACKAGES_INCLUDES = [^\n\r]*"
+                     PETSC_PACKAGES_INCLUDES ${PETSC_VARIABLES})
         string(REPLACE "PACKAGES_INCLUDES = " "" PETSC_PACKAGES_INCLUDES
-               ${PETSC_PACKAGES_INCLUDES})
+                       ${PETSC_PACKAGES_INCLUDES})
       endif()
       if(PETSC_PACKAGES_INCLUDES)
         if(PETSC_PACKAGES_INCLUDES)
-          string(REPLACE "-I" "" PETSC_PACKAGES_INCLUDES ${PETSC_PACKAGES_INCLUDES})
-          string(REPLACE " " ";" PETSC_PACKAGES_INCLUDES ${PETSC_PACKAGES_INCLUDES})
+          string(REPLACE "-I" "" PETSC_PACKAGES_INCLUDES
+                         ${PETSC_PACKAGES_INCLUDES})
+          string(REPLACE " " ";" PETSC_PACKAGES_INCLUDES
+                         ${PETSC_PACKAGES_INCLUDES})
           foreach(VAR ${PETSC_PACKAGES_INCLUDES})
-            # seem to include unexisting directories (/usr/include/lib64)
-            # check to avoid warnings
+            # seem to include unexisting directories (/usr/include/lib64) check
+            # to avoid warnings
             if(EXISTS ${VAR})
               list(APPEND EXTERNAL_INCLUDES ${VAR})
             endif()
@@ -1165,8 +1289,10 @@ if(HAVE_SOLVER)
                          ${ENV_PETSC_DIR}/${ENV_PETSC_ARCH}/lib "")
       # petsc 3.1 creates only one library (libpetsc)
       if(NOT PETSC_LIBS)
-        find_library(PETSC_LIBS petsc PATHS ${ENV_PETSC_DIR}/${ENV_PETSC_ARCH}/lib
-                     NO_DEFAULT_PATH)
+        find_library(
+          PETSC_LIBS petsc
+          PATHS ${ENV_PETSC_DIR}/${ENV_PETSC_ARCH}/lib
+          NO_DEFAULT_PATH)
       endif()
       if(PETSC_LIBS)
         set_config_option(HAVE_PETSC "PETSc")
@@ -1181,21 +1307,29 @@ if(HAVE_SOLVER)
       if(ENABLE_SLEPC)
         if(SLEPC_DIR)
           set(ENV_SLEPC_DIR ${SLEPC_DIR})
-         else()
+        else()
           set(ENV_SLEPC_DIR $ENV{SLEPC_DIR})
         endif()
-        find_library(SLEPC_LIB slepc PATHS ${ENV_SLEPC_DIR}/${ENV_PETSC_ARCH}/lib
-                     NO_DEFAULT_PATH)
+        find_library(
+          SLEPC_LIB slepc
+          PATHS ${ENV_SLEPC_DIR}/${ENV_PETSC_ARCH}/lib
+          NO_DEFAULT_PATH)
         if(SLEPC_LIB)
-          find_path(SLEPC_INC "slepc.h" PATHS ${ENV_SLEPC_DIR} PATH_SUFFIXES include
-                    ${ENV_PETSC_ARCH}/include include/slepc NO_DEFAULT_PATH)
+          find_path(
+            SLEPC_INC "slepc.h"
+            PATHS ${ENV_SLEPC_DIR}
+            PATH_SUFFIXES include ${ENV_PETSC_ARCH}/include include/slepc
+            NO_DEFAULT_PATH)
           if(SLEPC_INC)
             message(STATUS "Using SLEPc dir: ${ENV_SLEPC_DIR}")
             set_config_option(HAVE_SLEPC "SLEPc")
             list(APPEND EXTERNAL_LIBRARIES ${SLEPC_LIB})
             list(APPEND EXTERNAL_INCLUDES ${SLEPC_INC})
-            find_path(SLEPC_INC2 "slepcconf.h" PATHS ${ENV_SLEPC_DIR}
-                      PATH_SUFFIXES ${ENV_PETSC_ARCH}/include NO_DEFAULT_PATH)
+            find_path(
+              SLEPC_INC2 "slepcconf.h"
+              PATHS ${ENV_SLEPC_DIR}
+              PATH_SUFFIXES ${ENV_PETSC_ARCH}/include
+              NO_DEFAULT_PATH)
             if(SLEPC_INC2)
               list(APPEND EXTERNAL_INCLUDES ${SLEPC_INC2})
             endif()
@@ -1210,9 +1344,11 @@ if(HAVE_SOLVER)
         string(STRIP ${PLIBS} PLIBS)
         list(APPEND EXTERNAL_LIBRARIES "${PLIBS}")
       endif()
-      string(REGEX MATCH "PETSC_EXTERNAL_LIB_BASIC = [^\n\r]*" PLIBS_BASIC ${PETSC_VARIABLES})
+      string(REGEX MATCH "PETSC_EXTERNAL_LIB_BASIC = [^\n\r]*" PLIBS_BASIC
+                   ${PETSC_VARIABLES})
       if(PLIBS_BASIC)
-        string(REPLACE "PETSC_EXTERNAL_LIB_BASIC = " "" PLIBS_BASIC ${PLIBS_BASIC})
+        string(REPLACE "PETSC_EXTERNAL_LIB_BASIC = " "" PLIBS_BASIC
+                       ${PLIBS_BASIC})
         string(STRIP ${PLIBS_BASIC} PLIBS_BASIC)
         separate_arguments(PLIBS_BASIC)
         list(APPEND EXTERNAL_LIBRARIES "${PLIBS_BASIC}")
@@ -1244,7 +1380,9 @@ if(HAVE_SOLVER)
     endif()
   endif()
 
-  if(ENABLE_MUMPS AND HAVE_BLAS AND HAVE_LAPACK)
+  if(ENABLE_MUMPS
+     AND HAVE_BLAS
+     AND HAVE_LAPACK)
     set(MUMPS_LIBS_REQUIRED smumps dmumps cmumps zmumps mumps_common pord)
     if(NOT ENABLE_MPI)
       list(APPEND MUMPS_LIBS_REQUIRED mpiseq)
@@ -1254,7 +1392,11 @@ if(HAVE_SOLVER)
     find_path(DMUMPS_INC "dmumps_c.h" PATH_SUFFIXES src include)
     find_path(CMUMPS_INC "cmumps_c.h" PATH_SUFFIXES src include)
     find_path(ZMUMPS_INC "zmumps_c.h" PATH_SUFFIXES src include)
-    if(MUMPS_LIBRARIES AND SMUMPS_INC AND DMUMPS_INC AND CMUMPS_INC AND ZMUMPS_INC)
+    if(MUMPS_LIBRARIES
+       AND SMUMPS_INC
+       AND DMUMPS_INC
+       AND CMUMPS_INC
+       AND ZMUMPS_INC)
       set_config_option(HAVE_MUMPS "MUMPS")
       list(APPEND EXTERNAL_LIBRARIES ${MUMPS_LIBRARIES})
       list(APPEND EXTERNAL_INCLUDES ${SMUMPS_INC})
@@ -1297,17 +1439,27 @@ if(ENABLE_OCC)
   else()
     set(OCC_SYS_NAME ${CMAKE_SYSTEM_NAME})
   endif()
-  find_path(OCC_INC "Standard_Version.hxx" HINTS ENV CASROOT PATH_SUFFIXES
-            inc include include/oce opencascade include/opencascade
-            occt include/occt)
+  find_path(
+    OCC_INC "Standard_Version.hxx"
+    HINTS ENV CASROOT
+    PATH_SUFFIXES
+      inc
+      include
+      include/oce
+      opencascade
+      include/opencascade
+      occt
+      include/occt)
   if(OCC_INC)
-    file(STRINGS ${OCC_INC}/Standard_Version.hxx
-         OCC_MAJOR REGEX "#define OCC_VERSION_MAJOR.*")
-    file(STRINGS ${OCC_INC}/Standard_Version.hxx
-         OCC_MINOR REGEX "#define OCC_VERSION_MINOR.*")
-    file(STRINGS ${OCC_INC}/Standard_Version.hxx
-         OCC_MAINT REGEX "#define OCC_VERSION_MAINTENANCE.*")
-    if(OCC_MAJOR AND OCC_MINOR AND OCC_MAINT)
+    file(STRINGS ${OCC_INC}/Standard_Version.hxx OCC_MAJOR
+         REGEX "#define OCC_VERSION_MAJOR.*")
+    file(STRINGS ${OCC_INC}/Standard_Version.hxx OCC_MINOR
+         REGEX "#define OCC_VERSION_MINOR.*")
+    file(STRINGS ${OCC_INC}/Standard_Version.hxx OCC_MAINT
+         REGEX "#define OCC_VERSION_MAINTENANCE.*")
+    if(OCC_MAJOR
+       AND OCC_MINOR
+       AND OCC_MAINT)
       string(REGEX MATCH "[0-9]+" OCC_MAJOR "${OCC_MAJOR}")
       string(REGEX MATCH "[0-9]+" OCC_MINOR "${OCC_MINOR}")
       string(REGEX MATCH "[0-9]+" OCC_MAINT "${OCC_MAINT}")
@@ -1316,32 +1468,66 @@ if(ENABLE_OCC)
     endif()
   endif()
   if(OCC_VERSION AND OCC_VERSION VERSION_LESS ${OCC_MINIMAL_VERSION})
-    message(WARNING "Gmsh requires OpenCASCADE >= ${OCC_MINIMAL_VERSION}. "
-        "Use CMAKE_PREFIX_PATH or the CASROOT environment variable "
-        "to explicitly specify the installation path of OpenCASCADE")
+    message(
+      WARNING "Gmsh requires OpenCASCADE >= ${OCC_MINIMAL_VERSION}. "
+              "Use CMAKE_PREFIX_PATH or the CASROOT environment variable "
+              "to explicitly specify the installation path of OpenCASCADE")
   elseif(OCC_INC)
     if(OCC_VERSION AND OCC_VERSION VERSION_GREATER_EQUAL "7.8.0")
       set(OCC_LIBS_REQUIRED
           # subset of DataExchange
-          TKDESTEP TKDEIGES TKXSBase
+          TKDESTEP
+          TKDEIGES
+          TKXSBase
           # ModelingAlgorithms
-          TKOffset TKFeat TKFillet TKBool TKMesh TKHLR TKBO TKPrim TKShHealing
-          TKTopAlgo TKGeomAlgo
+          TKOffset
+          TKFeat
+          TKFillet
+          TKBool
+          TKMesh
+          TKHLR
+          TKBO
+          TKPrim
+          TKShHealing
+          TKTopAlgo
+          TKGeomAlgo
           # ModelingData
-          TKBRep TKGeomBase TKG3d TKG2d
+          TKBRep
+          TKGeomBase
+          TKG3d
+          TKG2d
           # FoundationClasses
-          TKMath TKernel)
+          TKMath
+          TKernel)
     else()
       set(OCC_LIBS_REQUIRED
           # subset of DataExchange
-          TKSTEP TKSTEP209 TKSTEPAttr TKSTEPBase TKIGES TKXSBase
+          TKSTEP
+          TKSTEP209
+          TKSTEPAttr
+          TKSTEPBase
+          TKIGES
+          TKXSBase
           # ModelingAlgorithms
-          TKOffset TKFeat TKFillet TKBool TKMesh TKHLR TKBO TKPrim TKShHealing
-          TKTopAlgo TKGeomAlgo
+          TKOffset
+          TKFeat
+          TKFillet
+          TKBool
+          TKMesh
+          TKHLR
+          TKBO
+          TKPrim
+          TKShHealing
+          TKTopAlgo
+          TKGeomAlgo
           # ModelingData
-          TKBRep TKGeomBase TKG3d TKG2d
+          TKBRep
+          TKGeomBase
+          TKG3d
+          TKG2d
           # FoundationClasses
-          TKMath TKernel)
+          TKMath
+          TKernel)
     endif()
     if(ENABLE_OCC_TBB)
       list(APPEND OCC_LIBS_REQUIRED tbb tbbmalloc)
@@ -1353,12 +1539,20 @@ if(ENABLE_OCC)
     else()
       set(OCC_LIBS)
       foreach(OCC ${OCC_LIBS_REQUIRED})
-        find_library(OCC_LIB ${OCC} HINTS ENV CASROOT PATH_SUFFIXES
-                     lib ${OCC_SYS_NAME}/vc8/lib  ${OCC_SYS_NAME}/vc9/lib
-                         ${OCC_SYS_NAME}/vc10/lib ${OCC_SYS_NAME}/vc11/lib
-                         ${OCC_SYS_NAME}/vc12/lib ${OCC_SYS_NAME}/vc14/lib
-                         ${OCC_SYS_NAME}/gcc/lib  ${OCC_SYS_NAME}/gcc/bin
-                         ${OCC_SYS_NAME}/lib)
+        find_library(
+          OCC_LIB ${OCC}
+          HINTS ENV CASROOT
+          PATH_SUFFIXES
+            lib
+            ${OCC_SYS_NAME}/vc8/lib
+            ${OCC_SYS_NAME}/vc9/lib
+            ${OCC_SYS_NAME}/vc10/lib
+            ${OCC_SYS_NAME}/vc11/lib
+            ${OCC_SYS_NAME}/vc12/lib
+            ${OCC_SYS_NAME}/vc14/lib
+            ${OCC_SYS_NAME}/gcc/lib
+            ${OCC_SYS_NAME}/gcc/bin
+            ${OCC_SYS_NAME}/lib)
         if(OCC_LIB)
           list(APPEND OCC_LIBS ${OCC_LIB})
         else()
@@ -1376,20 +1570,42 @@ if(ENABLE_OCC)
     if(FREETYPE_FOUND)
       if(OCC_VERSION AND OCC_VERSION VERSION_GREATER_EQUAL "7.8.0")
         set(OCC_CAF_LIBS_REQUIRED
-            TKXCAF TKLCAF TKVCAF TKCAF TKV3d TKService TKCDF)
+            TKXCAF
+            TKLCAF
+            TKVCAF
+            TKCAF
+            TKV3d
+            TKService
+            TKCDF)
       else()
         set(OCC_CAF_LIBS_REQUIRED
-            TKXDESTEP TKXDEIGES TKXCAF TKLCAF TKVCAF TKCAF TKV3d TKService TKCDF)
+            TKXDESTEP
+            TKXDEIGES
+            TKXCAF
+            TKLCAF
+            TKVCAF
+            TKCAF
+            TKV3d
+            TKService
+            TKCDF)
       endif()
       list(LENGTH OCC_CAF_LIBS_REQUIRED NUM_OCC_CAF_LIBS_REQUIRED)
       set(OCC_CAF_LIBS)
       foreach(OCC ${OCC_CAF_LIBS_REQUIRED})
-        find_library(OCC_CAF_LIB ${OCC} HINTS ENV CASROOT PATH_SUFFIXES
-                     lib ${OCC_SYS_NAME}/vc8/lib  ${OCC_SYS_NAME}/vc9/lib
-                         ${OCC_SYS_NAME}/vc10/lib ${OCC_SYS_NAME}/vc11/lib
-                         ${OCC_SYS_NAME}/vc12/lib ${OCC_SYS_NAME}/vc14/lib
-                         ${OCC_SYS_NAME}/gcc/lib  ${OCC_SYS_NAME}/gcc/bin
-                         ${OCC_SYS_NAME}/lib)
+        find_library(
+          OCC_CAF_LIB ${OCC}
+          HINTS ENV CASROOT
+          PATH_SUFFIXES
+            lib
+            ${OCC_SYS_NAME}/vc8/lib
+            ${OCC_SYS_NAME}/vc9/lib
+            ${OCC_SYS_NAME}/vc10/lib
+            ${OCC_SYS_NAME}/vc11/lib
+            ${OCC_SYS_NAME}/vc12/lib
+            ${OCC_SYS_NAME}/vc14/lib
+            ${OCC_SYS_NAME}/gcc/lib
+            ${OCC_SYS_NAME}/gcc/bin
+            ${OCC_SYS_NAME}/lib)
         if(OCC_CAF_LIB)
           list(APPEND OCC_CAF_LIBS ${OCC_CAF_LIB})
         else()
@@ -1455,9 +1671,10 @@ if(ENABLE_PRIVATE_API AND ENABLE_WRAP_PYTHON)
       set_config_option(HAVE_PYTHON "Python")
       mark_as_advanced(CLEAR PYTHON_LIBRARY PYTHON_INCLUDE_DIR)
       if(ENABLE_NUMPY)
-        if (NOT NUMPY_INC)
-          EXEC_PROGRAM (${PYTHON_EXECUTABLE}
-            ARGS "-c \"import numpy; print(numpy.get_include())\""
+        if(NOT NUMPY_INC)
+          exec_program(
+            ${PYTHON_EXECUTABLE} ARGS
+            "-c \"import numpy; print(numpy.get_include())\""
             OUTPUT_VARIABLE NUMPY_INC
             RETURN_VALUE NUMPY_NOT_FOUND)
         endif()
@@ -1468,12 +1685,12 @@ if(ENABLE_PRIVATE_API AND ENABLE_WRAP_PYTHON)
       endif()
       if(HAVE_PETSC)
         if(ENABLE_PETSC4PY)
-          EXECUTE_PROCESS(
-            COMMAND ${PYTHON_EXECUTABLE} -c "import petsc4py; print(petsc4py.get_include())"
+          execute_process(
+            COMMAND ${PYTHON_EXECUTABLE} -c
+                    "import petsc4py; print(petsc4py.get_include())"
             OUTPUT_VARIABLE PETSC4PY_INC
             RESULT_VARIABLE PETSC4PY_NOT_FOUND
-            ERROR_QUIET
-            OUTPUT_STRIP_TRAILING_WHITESPACE)
+            ERROR_QUIET OUTPUT_STRIP_TRAILING_WHITESPACE)
           if(PETSC4PY_INC)
             list(APPEND EXTERNAL_INCLUDES ${PETSC4PY_INC})
             set_config_option(HAVE_PETSC4PY "PETSc4py")
@@ -1485,7 +1702,9 @@ if(ENABLE_PRIVATE_API AND ENABLE_WRAP_PYTHON)
 endif()
 
 check_symbol_exists(vsnprintf "stdio.h" HAVE_VSNPRINTF)
-if(NOT HAVE_VSNPRINTF AND NOT ENABLE_BUILD_IOS AND NOT ENABLE_BUILD_ANDROID)
+if(NOT HAVE_VSNPRINTF
+   AND NOT ENABLE_BUILD_IOS
+   AND NOT ENABLE_BUILD_ANDROID)
   set_config_option(HAVE_NO_VSNPRINTF "NoVsnprintf")
 endif()
 
@@ -1495,7 +1714,9 @@ if(HAVE_SYS_SOCKET_H)
 endif()
 check_type_size(socklen_t SOCKLEN_T_SIZE)
 set(CMAKE_EXTRA_INCLUDE_FILES)
-if(NOT SOCKLEN_T_SIZE AND NOT ENABLE_BUILD_IOS AND NOT ENABLE_BUILD_ANDROID)
+if(NOT SOCKLEN_T_SIZE
+   AND NOT ENABLE_BUILD_IOS
+   AND NOT ENABLE_BUILD_ANDROID)
   set_config_option(HAVE_NO_SOCKLEN_T "NoSocklenT")
 endif()
 
@@ -1507,7 +1728,9 @@ else()
 endif()
 check_type_size(intptr_t INTPTR_T_SIZE)
 set(CMAKE_EXTRA_INCLUDE_FILES)
-if(NOT INTPTR_T_SIZE AND NOT ENABLE_BUILD_IOS AND NOT ENABLE_BUILD_ANDROID)
+if(NOT INTPTR_T_SIZE
+   AND NOT ENABLE_BUILD_IOS
+   AND NOT ENABLE_BUILD_ANDROID)
   set_config_option(HAVE_NO_INTPTR_T "NoIntptrT")
 endif()
 
@@ -1530,8 +1753,8 @@ if(WIN32)
 endif()
 
 if(MSVC)
-  add_definitions(-DNOMINMAX -D_CRT_SECURE_NO_DEPRECATE -D_CRT_SECURE_NO_WARNINGS
-                  -D_SCL_SECURE_NO_DEPRECATE)
+  add_definitions(-DNOMINMAX -D_CRT_SECURE_NO_DEPRECATE
+                  -D_CRT_SECURE_NO_WARNINGS -D_SCL_SECURE_NO_DEPRECATE)
 endif()
 
 # add C functions API
@@ -1540,9 +1763,20 @@ set(GMSH_SRC ${GMSH_SRC};api/gmshc.cpp)
 # force full warnings to encourage everybody to write clean(er) code
 check_cxx_compiler_flag("-Wall" WALL)
 if(WALL AND NOT MSVC)
-  file(GLOB_RECURSE WALL_SRC src/common/*.cpp src/fltk/*.cpp FunctionSpace/*.cpp
-       src/geo/*.cpp src/graphics/*.cpp src/mesh/*.cpp src/numeric/*.cpp src/parser/*.cpp
-       src/plugin/*.cpp src/post/*.cpp src/solver/*.cpp)
+  file(
+    GLOB_RECURSE
+    WALL_SRC
+    src/common/*.cpp
+    src/fltk/*.cpp
+    FunctionSpace/*.cpp
+    src/geo/*.cpp
+    src/graphics/*.cpp
+    src/mesh/*.cpp
+    src/numeric/*.cpp
+    src/parser/*.cpp
+    src/plugin/*.cpp
+    src/post/*.cpp
+    src/solver/*.cpp)
   set(WF "-Wall")
   check_cxx_compiler_flag("-Wint-to-void-pointer-cast" WCAST)
   if(WCAST)
@@ -1579,8 +1813,14 @@ endif()
 # don't issue warnings for contributed libraries and for autogenerated files
 check_cxx_compiler_flag("-w" NOWARN)
 if(NOWARN)
-  file(GLOB_RECURSE NOWARN_SRC contrib/*.cpp contrib/*.cc contrib/*.cxx
-       contrib/*.c src/parser/Gmsh.*.cpp)
+  file(
+    GLOB_RECURSE
+    NOWARN_SRC
+    contrib/*.cpp
+    contrib/*.cc
+    contrib/*.cxx
+    contrib/*.c
+    src/parser/Gmsh.*.cpp)
   set_compile_flags(NOWARN_SRC "-w")
 endif()
 
@@ -1589,9 +1829,15 @@ check_cxx_compiler_flag("-O0" NOOPT)
 if(NOOPT OR ENABLE_BUILD_IOS)
   if(ENABLE_BUILD_IOS)
     # optimized builds on iOS 10 64 bits fail spectacularly
-    file(GLOB_RECURSE NOOPT_SRC src/geo/G*.cpp src/mesh/BDS.cpp
-         src/parser/Gmsh.tab.cpp contrib/blossom/* contrib/bamg/*
-         src/mesh/Background*)
+    file(
+      GLOB_RECURSE
+      NOOPT_SRC
+      src/geo/G*.cpp
+      src/mesh/BDS.cpp
+      src/parser/Gmsh.tab.cpp
+      contrib/blossom/*
+      contrib/bamg/*
+      src/mesh/Background*)
   else()
     # bamg fails even with -O1
     file(GLOB_RECURSE NOOPT_SRC contrib/bamg/*)
@@ -1611,15 +1857,21 @@ elseif(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
     "${CMAKE_CURRENT_SOURCE_DIR}/src/numeric/robustPredicates.cpp"
     PROPERTIES COMPILE_FLAGS "-fno-unsafe-math-optimizations -ffp-contract=off")
 else()
-  message(WARNING "Unknown compiler: make sure compiled functions from "
-          "src/numeric/robustPredicates.cpp do not use extended double precision "
-          "and follow the IEEE754 standard. It is crucial for the robustness of "
-          "geometric predicates.")
+  message(
+    WARNING
+      "Unknown compiler: make sure compiled functions from "
+      "src/numeric/robustPredicates.cpp do not use extended double precision "
+      "and follow the IEEE754 standard. It is crucial for the robustness of "
+      "geometric predicates.")
 endif()
 
 # enable Revoropt and set compile flags for the corresponding plugin
 if(ENABLE_REVOROPT)
-  if(HAVE_EIGEN AND HAVE_MESH AND HAVE_PLUGINS AND HAVE_ANN AND HAVE_ALGLIB)
+  if(HAVE_EIGEN
+     AND HAVE_MESH
+     AND HAVE_PLUGINS
+     AND HAVE_ANN
+     AND HAVE_ALGLIB)
     list(APPEND EXTERNAL_INCLUDES contrib/Revoropt/include)
     set_config_option(HAVE_REVOROPT "Revoropt")
     add_definitions(-DUSE_ANN)
@@ -1628,9 +1880,11 @@ if(ENABLE_REVOROPT)
   endif()
 endif()
 
-if(HAVE_MESH AND NOT HAVE_EIGEN AND NOT HAVE_LAPACK)
+if(HAVE_MESH
+   AND NOT HAVE_EIGEN
+   AND NOT HAVE_LAPACK)
   message(WARNING "Most meshing algorithms will not be functional without "
-          "Eigen or Lapack")
+                  "Eigen or Lapack")
 endif()
 
 list(SORT CONFIG_OPTIONS)
@@ -1644,35 +1898,41 @@ configure_file(${CMAKE_CURRENT_SOURCE_DIR}/src/common/GmshConfig.h.in
 configure_file(${CMAKE_CURRENT_SOURCE_DIR}/src/common/GmshVersion.h.in
                ${CMAKE_CURRENT_BINARY_DIR}/src/common/GmshVersion.h)
 
-# the texi version file is modified in the source directory (not
-# ideal for version.texi, but since git tracks the contents of the file this is
-# acceptable as it will only change when the actual version is changed - not for
-# each git hash)
+# the texi version file is modified in the source directory (not ideal for
+# version.texi, but since git tracks the contents of the file this is acceptable
+# as it will only change when the actual version is changed - not for each git
+# hash)
 configure_file(${CMAKE_CURRENT_SOURCE_DIR}/doc/texinfo/version.texi.in
                ${CMAKE_CURRENT_SOURCE_DIR}/doc/texinfo/version.texi)
 
-if(ENABLE_BUILD_LIB OR ENABLE_BUILD_SHARED OR ENABLE_BUILD_DYNAMIC)
-  if (GMSH_RELEASE)
+if(ENABLE_BUILD_LIB
+   OR ENABLE_BUILD_SHARED
+   OR ENABLE_BUILD_DYNAMIC)
+  if(GMSH_RELEASE)
     set(GMSH_PYTHON_VERSION ${GMSH_SHORT_VERSION})
-    file(READ ${CMAKE_CURRENT_SOURCE_DIR}/utils/pypi/README.gmsh.rst GMSH_LONG_DESCRIPTION)
+    file(READ ${CMAKE_CURRENT_SOURCE_DIR}/utils/pypi/README.gmsh.rst
+         GMSH_LONG_DESCRIPTION)
   else()
-    if ("${GMSH_EXTRA_VERSION}" MATCHES "-nox")
+    if("${GMSH_EXTRA_VERSION}" MATCHES "-nox")
       set(GMSH_PYTHON_VERSION "${GMSH_SHORT_VERSION}.dev1+nox")
-      file(READ ${CMAKE_CURRENT_SOURCE_DIR}/utils/pypi/README.gmsh-nox-dev.rst GMSH_LONG_DESCRIPTION)
-    else ()
+      file(READ ${CMAKE_CURRENT_SOURCE_DIR}/utils/pypi/README.gmsh-nox-dev.rst
+           GMSH_LONG_DESCRIPTION)
+    else()
       set(GMSH_PYTHON_VERSION "${GMSH_SHORT_VERSION}.dev1")
-      file(READ ${CMAKE_CURRENT_SOURCE_DIR}/utils/pypi/README.gmsh-dev.rst GMSH_LONG_DESCRIPTION)
+      file(READ ${CMAKE_CURRENT_SOURCE_DIR}/utils/pypi/README.gmsh-dev.rst
+           GMSH_LONG_DESCRIPTION)
     endif()
   endif()
-  configure_file(${CMAKE_CURRENT_SOURCE_DIR}/utils/pypi/METADATA.in ${CMAKE_CURRENT_BINARY_DIR}/METADATA)
+  configure_file(${CMAKE_CURRENT_SOURCE_DIR}/utils/pypi/METADATA.in
+                 ${CMAKE_CURRENT_BINARY_DIR}/METADATA)
 endif()
 
 file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/version.txt ${GMSH_SHORT_VERSION})
 
 # process cmake environment variables so we can append them to the -I include
 # commands. This is not recommended (we should only use the cache variables) but
-# it is very convenient: otherwise we have to remember providing the
-# -D... options to cmake for each new build.
+# it is very convenient: otherwise we have to remember providing the -D...
+# options to cmake for each new build.
 set(ENV_CMAKE_PREFIX_PATH $ENV{CMAKE_PREFIX_PATH})
 set(ENV_CMAKE_INCLUDE_PATH $ENV{CMAKE_INCLUDE_PATH})
 if(UNIX)
@@ -1732,15 +1992,28 @@ if(${CMAKE_SYSTEM_NAME} MATCHES "Linux")
 endif()
 
 # we could specify include dirs more selectively, but this is simpler
-include_directories(src/common src/fltk src/geo src/graphics src/mesh src/solver
-                    src/numeric src/parser src/plugin src/post api
-                    ${EXTERNAL_INCLUDES} ${CMAKE_CURRENT_BINARY_DIR}/src/common)
+include_directories(
+  src/common
+  src/fltk
+  src/geo
+  src/graphics
+  src/mesh
+  src/solver
+  src/numeric
+  src/parser
+  src/plugin
+  src/post
+  api
+  ${EXTERNAL_INCLUDES}
+  ${CMAKE_CURRENT_BINARY_DIR}/src/common)
 
 # set this for external codes that might include this CMakeList file
-set(GMSH_EXTERNAL_INCLUDE_DIRS ${EXTERNAL_INCLUDES} CACHE
-    STRING "External include directories" FORCE)
-set(GMSH_EXTERNAL_LIBRARIES ${LINK_LIBRARIES} CACHE
-    STRING "External libraries" FORCE)
+set(GMSH_EXTERNAL_INCLUDE_DIRS
+    ${EXTERNAL_INCLUDES}
+    CACHE STRING "External include directories" FORCE)
+set(GMSH_EXTERNAL_LIBRARIES
+    ${LINK_LIBRARIES}
+    CACHE STRING "External libraries" FORCE)
 
 # group sources for easier navigation in IDEs
 foreach(DIR ${GMSH_DIRS})
@@ -1755,7 +2028,8 @@ if(ENABLE_BUILD_LIB)
   if(MSVC)
     set_target_properties(lib PROPERTIES DEBUG_POSTFIX d)
     if(ENABLE_MSVC_STATIC_RUNTIME)
-      set_target_properties(lib PROPERTIES LINK_FLAGS_RELEASE "/nodefaultlib:LIBCMT")
+      set_target_properties(lib PROPERTIES LINK_FLAGS_RELEASE
+                                           "/nodefaultlib:LIBCMT")
     endif()
   endif()
 endif()
@@ -1763,17 +2037,25 @@ endif()
 # shared library target
 if(ENABLE_BUILD_SHARED OR ENABLE_BUILD_DYNAMIC)
   add_library(shared SHARED ${GMSH_SRC})
-  set_target_properties(shared PROPERTIES OUTPUT_NAME gmsh
-     VERSION ${GMSH_MAJOR_VERSION}.${GMSH_MINOR_VERSION}.${GMSH_PATCH_VERSION}
-     SOVERSION ${GMSH_MAJOR_VERSION}.${GMSH_MINOR_VERSION})
+  set_target_properties(
+    shared
+    PROPERTIES OUTPUT_NAME gmsh
+               VERSION
+               ${GMSH_MAJOR_VERSION}.${GMSH_MINOR_VERSION}.${GMSH_PATCH_VERSION}
+               SOVERSION ${GMSH_MAJOR_VERSION}.${GMSH_MINOR_VERSION})
   if(WIN32)
-    set_target_properties(shared PROPERTIES PREFIX "" IMPORT_PREFIX ""
-      IMPORT_SUFFIX ".lib" COMPILE_FLAGS "-DGMSH_DLL -DGMSH_DLL_EXPORT")
+    set_target_properties(
+      shared
+      PROPERTIES PREFIX ""
+                 IMPORT_PREFIX ""
+                 IMPORT_SUFFIX ".lib"
+                 COMPILE_FLAGS "-DGMSH_DLL -DGMSH_DLL_EXPORT")
   elseif(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
     if(NOT ENABLE_PRIVATE_API)
-      # hide all symbols by default (if not exporting the private API); symbols to
-      # export should be marked with __attribute__ ((visibility("default")))
-      set_target_properties(shared PROPERTIES COMPILE_FLAGS "-fvisibility=hidden")
+      # hide all symbols by default (if not exporting the private API); symbols
+      # to export should be marked with __attribute__ ((visibility("default")))
+      set_target_properties(shared PROPERTIES COMPILE_FLAGS
+                                              "-fvisibility=hidden")
     endif()
     # hide all symbols from static libs linked into the shared Gmsh lib (this is
     # easier than recompiling all the dependencies with -fvisibility=hidden)
@@ -1790,8 +2072,11 @@ if(ENABLE_BUILD_SHARED OR ENABLE_BUILD_DYNAMIC)
     set_target_properties(shared PROPERTIES INSTALL_RPATH "")
   endif()
   if(MSVC AND ENABLE_MSVC_STATIC_RUNTIME)
-    message(STATUS "Note: By enabling ENABLE_MSVC_STATIC_RUNTIME, shared library "
-            "won't link. In MSVC change /MT to /MD in the shared project properties")
+    message(
+      STATUS
+        "Note: By enabling ENABLE_MSVC_STATIC_RUNTIME, shared library "
+        "won't link. In MSVC change /MT to /MD in the shared project properties"
+    )
   endif()
 endif()
 
@@ -1804,10 +2089,9 @@ if(HAVE_FLTK)
     add_executable(gmsh WIN32 src/common/Main.cpp ${GMSH_SRC})
   endif()
   # we could add this to create a minimal app bundle even without install
-  # if(APPLE AND NOT ENABLE_OS_SPECIFIC_INSTALL)
-  #  set_target_properties(gmsh PROPERTIES MACOSX_BUNDLE ON
-  #    MACOSX_BUNDLE_INFO_PLIST ${CMAKE_CURRENT_SOURCE_DIR}/utils/misc/gmsh_dev.plist)
-  # endif()
+  # if(APPLE AND NOT ENABLE_OS_SPECIFIC_INSTALL) set_target_properties(gmsh
+  # PROPERTIES MACOSX_BUNDLE ON MACOSX_BUNDLE_INFO_PLIST
+  # ${CMAKE_CURRENT_SOURCE_DIR}/utils/misc/gmsh_dev.plist) endif()
 else()
   if(ENABLE_BUILD_DYNAMIC)
     add_executable(gmsh src/common/Main.cpp)
@@ -1824,9 +2108,11 @@ if(WIN32 AND NOT MSVC)
   if(HAVE_FLTK)
     set(APPFLAGS "${FLAGS} -municode -mwindows")
     if(HAVE_64BIT_SIZE_T)
-      set(APPFLAGS "${APPFLAGS} \"${CMAKE_CURRENT_SOURCE_DIR}/src/fltk/Win64Icon.res\"")
+      set(APPFLAGS
+          "${APPFLAGS} \"${CMAKE_CURRENT_SOURCE_DIR}/src/fltk/Win64Icon.res\"")
     else()
-      set(APPFLAGS "${APPFLAGS} \"${CMAKE_CURRENT_SOURCE_DIR}/src/fltk/Win32Icon.res\"")
+      set(APPFLAGS
+          "${APPFLAGS} \"${CMAKE_CURRENT_SOURCE_DIR}/src/fltk/Win32Icon.res\"")
     endif()
   else()
     set(APPFLAGS "${FLAGS} -municode -mconsole")
@@ -1839,12 +2125,14 @@ if(WIN32 AND NOT MSVC)
   set(CMAKE_EXE_LINK_DYNAMIC_C_FLAGS)
   set(CMAKE_EXE_LINK_DYNAMIC_CXX_FLAGS)
 elseif(MSVC)
-  set_target_properties(gmsh PROPERTIES LINK_FLAGS "/STACK:16777216 /SAFESEH:NO")
+  set_target_properties(gmsh PROPERTIES LINK_FLAGS
+                                        "/STACK:16777216 /SAFESEH:NO")
 elseif(APPLE)
   # this remove ld warnings with PETSc+MUMPS on recent macOS versions; but
-  # breaks exception handling
-  # set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -Wl,-no_compact_unwind")
-  # set(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} -Wl,-no_compact_unwind")
+  # breaks exception handling set(CMAKE_EXE_LINKER_FLAGS
+  # "${CMAKE_EXE_LINKER_FLAGS} -Wl,-no_compact_unwind")
+  # set(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS}
+  # -Wl,-no_compact_unwind")
 endif()
 
 # android target
@@ -1862,36 +2150,41 @@ if(ENABLE_BUILD_ANDROID)
   add_library(androidGmsh SHARED ${GMSH_SRC})
   set_target_properties(androidGmsh PROPERTIES OUTPUT_NAME gmsh)
   target_link_libraries(androidGmsh ${EXTERNAL_LIBRARIES} ${LAPACK_LIBRARIES})
-  add_custom_command(TARGET androidGmsh POST_BUILD COMMAND
-                     ${CMAKE_STRIP} ${LIBRARY_OUTPUT_PATH}/libgmsh.so)
+  add_custom_command(
+    TARGET androidGmsh
+    POST_BUILD
+    COMMAND ${CMAKE_STRIP} ${LIBRARY_OUTPUT_PATH}/libgmsh.so)
 endif()
 
 # parser target
 find_program(BISON bison)
 find_program(FLEX flex)
 if(BISON AND FLEX)
-  add_custom_target(parser
-                    COMMAND ${BISON} -p gmsh_yy --output Gmsh.tab.cpp -d Gmsh.y
-                    COMMAND ${FLEX} -P gmsh_yy -o Gmsh.yy.cpp Gmsh.l
-                    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/src/parser)
+  add_custom_target(
+    parser
+    COMMAND ${BISON} -p gmsh_yy --output Gmsh.tab.cpp -d Gmsh.y
+    COMMAND ${FLEX} -P gmsh_yy -o Gmsh.yy.cpp Gmsh.l
+    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/src/parser)
 endif()
 
 if(UNIX)
   # cannot use cmake's file search functions here (they would only find files
   # existing at configuration time)
-  add_custom_target(purge
-                    COMMAND rm -f `find . -name *~ -o -name *~~`
-                    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
-  add_custom_target(etags
-                    COMMAND etags `find . -name *.cpp -o -name *.h -o -name *.y`
-                    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
+  add_custom_target(
+    purge
+    COMMAND rm -f `find . -name *~ -o -name *~~`
+    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
+  add_custom_target(
+    etags
+    COMMAND etags `find . -name *.cpp -o -name *.h -o -name *.y`
+    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
 endif()
 
-if(CMAKE_CXX_COMPILER_ID MATCHES "GNU" OR
-   CMAKE_CXX_COMPILER_ID MATCHES "Clang")
-  execute_process(COMMAND ${CMAKE_CXX_COMPILER} -dumpversion
-                  OUTPUT_VARIABLE CXX_COMPILER_VERSION
-                  OUTPUT_STRIP_TRAILING_WHITESPACE)
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU" OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+  execute_process(
+    COMMAND ${CMAKE_CXX_COMPILER} -dumpversion
+    OUTPUT_VARIABLE CXX_COMPILER_VERSION
+    OUTPUT_STRIP_TRAILING_WHITESPACE)
 else()
   set(CXX_COMPILER_VERSION "Unknown")
 endif()
@@ -1906,7 +2199,8 @@ file(GLOB TUTORIALS_CPP_FILES ${CMAKE_CURRENT_SOURCE_DIR}/tutorials/c++/?*.*)
 file(GLOB TUTORIALS_C_FILES ${CMAKE_CURRENT_SOURCE_DIR}/tutorials/c/?*.*)
 file(GLOB TUTORIALS_PY_FILES ${CMAKE_CURRENT_SOURCE_DIR}/tutorials/python/?*.*)
 file(GLOB TUTORIALS_JL_FILES ${CMAKE_CURRENT_SOURCE_DIR}/tutorials/julia/?*.*)
-file(GLOB TUTORIALS_F90_FILES ${CMAKE_CURRENT_SOURCE_DIR}/tutorials/fortran/?*.*)
+file(GLOB TUTORIALS_F90_FILES
+     ${CMAKE_CURRENT_SOURCE_DIR}/tutorials/fortran/?*.*)
 file(GLOB EXAMPLES ${CMAKE_CURRENT_SOURCE_DIR}/examples/*)
 foreach(SUBDIR ${EXAMPLES})
   if(IS_DIRECTORY ${SUBDIR})
@@ -1916,10 +2210,22 @@ endforeach()
 set(TEX_DIR ${CMAKE_CURRENT_SOURCE_DIR}/doc/texinfo)
 file(GLOB TEX_SRC ${TEX_DIR}/*.texi)
 file(GLOB TEX_IMG ${TEX_DIR}/images/*.png)
-set(TEX_OBJ ${TEX_DIR}/gmsh.aux ${TEX_DIR}/gmsh.cp ${TEX_DIR}/gmsh.cps
-    ${TEX_DIR}/gmsh.fn ${TEX_DIR}/gmsh.html ${TEX_DIR}/gmsh.info ${TEX_DIR}/gmsh.ky
-    ${TEX_DIR}/gmsh.log ${TEX_DIR}/gmsh.pdf ${TEX_DIR}/gmsh.pg ${TEX_DIR}/gmsh.toc
-    ${TEX_DIR}/gmsh.tp ${TEX_DIR}/gmsh.tps ${TEX_DIR}/gmsh.txt ${TEX_DIR}/gmsh.vr)
+set(TEX_OBJ
+    ${TEX_DIR}/gmsh.aux
+    ${TEX_DIR}/gmsh.cp
+    ${TEX_DIR}/gmsh.cps
+    ${TEX_DIR}/gmsh.fn
+    ${TEX_DIR}/gmsh.html
+    ${TEX_DIR}/gmsh.info
+    ${TEX_DIR}/gmsh.ky
+    ${TEX_DIR}/gmsh.log
+    ${TEX_DIR}/gmsh.pdf
+    ${TEX_DIR}/gmsh.pg
+    ${TEX_DIR}/gmsh.toc
+    ${TEX_DIR}/gmsh.tp
+    ${TEX_DIR}/gmsh.tps
+    ${TEX_DIR}/gmsh.txt
+    ${TEX_DIR}/gmsh.vr)
 
 macro(unix2dos VARNAME UNIQUEPATH)
   file(MAKE_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/unix2dos/${UNIQUEPATH})
@@ -1929,11 +2235,14 @@ macro(unix2dos VARNAME UNIQUEPATH)
     get_filename_component(N ${FILE} NAME)
     if(CYGWIN)
       string(REGEX REPLACE "\n" "\r\n" F1 "${F0}")
-      file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/unix2dos/${UNIQUEPATH}/${N} "${F1}")
+      file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/unix2dos/${UNIQUEPATH}/${N}
+           "${F1}")
     else() # if not in Cygwin, cmake adds '\r's automatically
-      file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/unix2dos/${UNIQUEPATH}/${N} "${F0}")
+      file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/unix2dos/${UNIQUEPATH}/${N}
+           "${F0}")
     endif()
-    list(APPEND UNIX2DOS_FILES ${CMAKE_CURRENT_BINARY_DIR}/unix2dos/${UNIQUEPATH}/${N})
+    list(APPEND UNIX2DOS_FILES
+         ${CMAKE_CURRENT_BINARY_DIR}/unix2dos/${UNIQUEPATH}/${N})
   endforeach()
   set(${VARNAME} ${UNIX2DOS_FILES})
 endmacro()
@@ -1990,25 +2299,36 @@ else()
   set(GMSH_INC ${CMAKE_INSTALL_INCLUDEDIR})
 endif()
 
-# mark targets as optional so we can install them separately if needed
-# (e.g. "make lib" or "make shared" followed by "make install/fast")
-install(TARGETS gmsh DESTINATION ${GMSH_BIN} OPTIONAL)
+# mark targets as optional so we can install them separately if needed (e.g.
+# "make lib" or "make shared" followed by "make install/fast")
+install(
+  TARGETS gmsh
+  DESTINATION ${GMSH_BIN}
+  OPTIONAL)
 if(ENABLE_BUILD_LIB)
-  install(TARGETS lib DESTINATION ${GMSH_LIB} OPTIONAL)
+  install(
+    TARGETS lib
+    DESTINATION ${GMSH_LIB}
+    OPTIONAL)
 endif()
 if(ENABLE_BUILD_SHARED OR ENABLE_BUILD_DYNAMIC)
-  install(TARGETS shared DESTINATION ${GMSH_LIB} OPTIONAL)
+  install(
+    TARGETS shared
+    DESTINATION ${GMSH_LIB}
+    OPTIONAL)
 endif()
 
 if(ENABLE_ONELAB AND EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/contrib/onelab)
   install(FILES ${ONELAB_PY} DESTINATION ${GMSH_BIN})
 endif()
-if(ENABLE_BUILD_LIB OR ENABLE_BUILD_SHARED OR ENABLE_BUILD_DYNAMIC)
+if(ENABLE_BUILD_LIB
+   OR ENABLE_BUILD_SHARED
+   OR ENABLE_BUILD_DYNAMIC)
   install(FILES ${GMSH_API} DESTINATION ${GMSH_INC})
   install(FILES ${GMSH_PY} DESTINATION ${GMSH_LIB})
   install(FILES ${GMSH_JL} DESTINATION ${GMSH_LIB})
-  install(FILES ${CMAKE_CURRENT_BINARY_DIR}/METADATA DESTINATION
-                ${GMSH_LIB}/gmsh-${GMSH_PYTHON_VERSION}.dist-info)
+  install(FILES ${CMAKE_CURRENT_BINARY_DIR}/METADATA
+          DESTINATION ${GMSH_LIB}/gmsh-${GMSH_PYTHON_VERSION}.dist-info)
   if(ENABLE_PRIVATE_API)
     install(FILES ${GMSH_PRIVATE_API} DESTINATION ${GMSH_INC}/gmsh)
     if(HAVE_CONTRIB_EIGEN) # the private API depends on Eigen
@@ -2020,7 +2340,10 @@ if(INSTALL_SDK_README)
   configure_file(${SDK_FILE} ${CMAKE_CURRENT_BINARY_DIR}/README.txt)
   install(FILES ${CMAKE_CURRENT_BINARY_DIR}/README.txt DESTINATION .)
 endif()
-install(FILES ${WELCOME_FILE} DESTINATION ${GMSH_DOC} RENAME README.txt)
+install(
+  FILES ${WELCOME_FILE}
+  DESTINATION ${GMSH_DOC}
+  RENAME README.txt)
 install(FILES ${LICENSE_FILE} DESTINATION ${GMSH_DOC})
 install(FILES ${CREDITS_FILE} DESTINATION ${GMSH_DOC})
 install(FILES ${CHANGELOG_FILE} DESTINATION ${GMSH_DOC})
@@ -2033,77 +2356,112 @@ install(FILES ${TUTORIALS_F90_FILES} DESTINATION ${GMSH_DOC}/tutorials/fortran)
 foreach(DIR ${EXAMPLES_DIRS})
   get_filename_component(EXAMPLES_DIR_NAME ${DIR} NAME)
   file(GLOB EXAMPLES_FILES ${DIR}/?*.*)
-  install(FILES ${EXAMPLES_FILES} DESTINATION ${GMSH_DOC}/examples/${EXAMPLES_DIR_NAME})
+  install(FILES ${EXAMPLES_FILES}
+          DESTINATION ${GMSH_DOC}/examples/${EXAMPLES_DIR_NAME})
 endforeach()
 if(UNIX AND NOT CYGWIN)
   install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/doc/gmsh.1 DESTINATION ${GMSH_MAN})
 endif()
 
-add_custom_target(get_headers
+add_custom_target(
+  get_headers
   COMMAND ${CMAKE_COMMAND} -E make_directory Headers/gmsh
   WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR})
 foreach(FILE ${GMSH_API})
-  add_custom_command(TARGET get_headers POST_BUILD COMMAND ${CMAKE_COMMAND}
-    -E copy_if_different ${FILE} ${CMAKE_CURRENT_BINARY_DIR}/Headers/
+  add_custom_command(
+    TARGET get_headers
+    POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different ${FILE}
+            ${CMAKE_CURRENT_BINARY_DIR}/Headers/
     WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
 endforeach()
 if(ENABLE_PRIVATE_API)
   foreach(FILE ${GMSH_PRIVATE_API})
-    add_custom_command(TARGET get_headers POST_BUILD COMMAND ${CMAKE_COMMAND}
-      -E copy_if_different ${FILE} ${CMAKE_CURRENT_BINARY_DIR}/Headers/gmsh/
+    add_custom_command(
+      TARGET get_headers
+      POST_BUILD
+      COMMAND ${CMAKE_COMMAND} -E copy_if_different ${FILE}
+              ${CMAKE_CURRENT_BINARY_DIR}/Headers/gmsh/
       WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
   endforeach()
   if(HAVE_CONTRIB_EIGEN) # the private API depends on Eigen
-    add_custom_command(TARGET get_headers POST_BUILD
-        COMMAND ${CMAKE_COMMAND} -E copy_directory contrib/eigen/Eigen
-        ${CMAKE_CURRENT_BINARY_DIR}/Headers/gmsh/Eigen
-        WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
+    add_custom_command(
+      TARGET get_headers
+      POST_BUILD
+      COMMAND ${CMAKE_COMMAND} -E copy_directory contrib/eigen/Eigen
+              ${CMAKE_CURRENT_BINARY_DIR}/Headers/gmsh/Eigen
+      WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
   endif()
 endif()
 
 find_program(MAKEINFO makeinfo)
 if(MAKEINFO)
-  add_custom_command(OUTPUT ${TEX_DIR}/gmsh.info DEPENDS ${TEX_SRC}
-                     COMMAND ${MAKEINFO} --split-size 1000000
-                     ARGS ${TEX_DIR}/gmsh.texi WORKING_DIRECTORY ${TEX_DIR})
+  add_custom_command(
+    OUTPUT ${TEX_DIR}/gmsh.info
+    DEPENDS ${TEX_SRC}
+    COMMAND ${MAKEINFO} --split-size 1000000 ARGS ${TEX_DIR}/gmsh.texi
+    WORKING_DIRECTORY ${TEX_DIR})
   add_custom_target(info DEPENDS ${TEX_DIR}/gmsh.info)
-  add_custom_command(OUTPUT ${TEX_DIR}/gmsh.txt DEPENDS ${TEX_SRC}
-                     COMMAND ${MAKEINFO} --plaintext -o gmsh.txt
-                     ARGS ${TEX_DIR}/gmsh.texi WORKING_DIRECTORY ${TEX_DIR})
+  add_custom_command(
+    OUTPUT ${TEX_DIR}/gmsh.txt
+    DEPENDS ${TEX_SRC}
+    COMMAND ${MAKEINFO} --plaintext -o gmsh.txt ARGS ${TEX_DIR}/gmsh.texi
+    WORKING_DIRECTORY ${TEX_DIR})
   add_custom_target(txt DEPENDS ${TEX_DIR}/gmsh.txt)
-  add_custom_command(OUTPUT ${TEX_DIR}/gmsh.html DEPENDS ${TEX_SRC}
-    COMMAND ${MAKEINFO} --html --css-ref=/gmsh.css --no-split
-    --set-customization-variable EXTRA_HEAD='<meta name="viewport" content="width=device-width,initial-scale=1.0"><style type="text/css"><!-- img {  width:66%\; max-width:768px } --></style>'
-    ARGS ${TEX_DIR}/gmsh.texi WORKING_DIRECTORY ${TEX_DIR})
+  add_custom_command(
+    OUTPUT ${TEX_DIR}/gmsh.html
+    DEPENDS ${TEX_SRC}
+    COMMAND
+      ${MAKEINFO} --html --css-ref=/gmsh.css --no-split
+      --set-customization-variable EXTRA_HEAD='<meta name="viewport"
+      content="width=device-width,initial-scale=1.0"><style type="text/css"><!--
+      img { width:66%\; max-width:768px } --></style>' ARGS ${TEX_DIR}/gmsh.texi
+    WORKING_DIRECTORY ${TEX_DIR})
   add_custom_target(html DEPENDS ${TEX_DIR}/gmsh.html)
-  install(FILES ${TEX_DIR}/gmsh.html DESTINATION ${GMSH_DOC} OPTIONAL)
-  install(FILES ${TEX_IMG} DESTINATION ${GMSH_DOC}/images OPTIONAL)
+  install(
+    FILES ${TEX_DIR}/gmsh.html
+    DESTINATION ${GMSH_DOC}
+    OPTIONAL)
+  install(
+    FILES ${TEX_IMG}
+    DESTINATION ${GMSH_DOC}/images
+    OPTIONAL)
 else()
   add_custom_target(html COMMAND ${CMAKE_COMMAND} -E touch ${TEX_DIR}/gmsh.html)
 endif()
 
 find_program(TEXI2PDF texi2pdf)
 if(TEXI2PDF)
-  add_custom_command(OUTPUT ${TEX_DIR}/gmsh.pdf DEPENDS ${TEX_SRC}
-                     COMMAND ${TEXI2PDF} ARGS gmsh.texi
-                     WORKING_DIRECTORY ${TEX_DIR})
+  add_custom_command(
+    OUTPUT ${TEX_DIR}/gmsh.pdf
+    DEPENDS ${TEX_SRC}
+    COMMAND ${TEXI2PDF} ARGS gmsh.texi
+    WORKING_DIRECTORY ${TEX_DIR})
   add_custom_target(pdf DEPENDS ${TEX_DIR}/gmsh.pdf)
-  install(FILES ${TEX_DIR}/gmsh.pdf DESTINATION ${GMSH_DOC} OPTIONAL)
+  install(
+    FILES ${TEX_DIR}/gmsh.pdf
+    DESTINATION ${GMSH_DOC}
+    OPTIONAL)
 endif()
 
-execute_process(COMMAND ${CMAKE_COMMAND} -E echo
-  "@c This file was generated by cmake: do not edit manually!\n${OPT_TEXI}"
+execute_process(
+  COMMAND
+    ${CMAKE_COMMAND} -E echo
+    "@c This file was generated by cmake: do not edit manually!\n${OPT_TEXI}"
   OUTPUT_FILE cmake_options.texi)
 
 if(MAKEINFO AND TEXI2PDF)
-  add_custom_target(doc COMMAND ${CMAKE_COMMAND} -E tar zcf
-                    ${CMAKE_CURRENT_BINARY_DIR}/gmsh-${GMSH_VERSION}-doc.tgz
-                    CREDITS.txt LICENSE.txt CHANGELOG.txt doc/gmsh.1
-                    doc/texinfo/gmsh.html doc/texinfo/images doc/texinfo/gmsh.info
-                    doc/texinfo/gmsh.pdf doc/texinfo/gmsh.txt
-                    COMMAND ${CMAKE_COMMAND} -E remove ${TEX_OBJ}
-                    DEPENDS info txt html pdf
-                    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
+  add_custom_target(
+    doc
+    COMMAND
+      ${CMAKE_COMMAND} -E tar zcf
+      ${CMAKE_CURRENT_BINARY_DIR}/gmsh-${GMSH_VERSION}-doc.tgz CREDITS.txt
+      LICENSE.txt CHANGELOG.txt doc/gmsh.1 doc/texinfo/gmsh.html
+      doc/texinfo/images doc/texinfo/gmsh.info doc/texinfo/gmsh.pdf
+      doc/texinfo/gmsh.txt
+    COMMAND ${CMAKE_COMMAND} -E remove ${TEX_OBJ}
+    DEPENDS info txt html pdf
+    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
 endif()
 
 if(MAKEINFO OR TEXI2PDF)
@@ -2115,31 +2473,41 @@ if(APPLE AND ENABLE_BUILD_LIB)
   string(REPLACE GMSH_VERSION "${GMSH_VERSION}" F1 "${F0}")
   file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/Info_framework.plist "${F1}")
   set(LIBNAME $<TARGET_FILE:lib>)
-  add_custom_target(framework DEPENDS lib
+  add_custom_target(
+    framework
+    DEPENDS lib
     COMMAND ${CMAKE_COMMAND} -E remove_directory gmsh.framework
     COMMAND ${CMAKE_COMMAND} -E make_directory gmsh.framework/Headers
     COMMAND ${CMAKE_COMMAND} -E make_directory gmsh.framework/Resources
     COMMAND ${CMAKE_COMMAND} -E copy ${LIBNAME} gmsh.framework/gmsh
     COMMAND ${CMAKE_COMMAND} -E copy Info_framework.plist
-                                     gmsh.framework/Resources/Info.plist
+            gmsh.framework/Resources/Info.plist
     COMMAND ${CMAKE_COMMAND} -E create_symlink . gmsh.framework/Headers/gmsh
     WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR})
   foreach(FILE ${GMSH_API})
-    add_custom_command(TARGET framework POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy
-        ${FILE} ${CMAKE_CURRENT_BINARY_DIR}/gmsh.framework/Headers/
-        WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
+    add_custom_command(
+      TARGET framework
+      POST_BUILD
+      COMMAND ${CMAKE_COMMAND} -E copy ${FILE}
+              ${CMAKE_CURRENT_BINARY_DIR}/gmsh.framework/Headers/
+      WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
   endforeach()
   if(ENABLE_PRIVATE_API)
     foreach(FILE ${GMSH_PRIVATE_API})
-      add_custom_command(TARGET framework POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy
-          ${FILE} ${CMAKE_CURRENT_BINARY_DIR}/gmsh.framework/Headers/
-          WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
+      add_custom_command(
+        TARGET framework
+        POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy ${FILE}
+                ${CMAKE_CURRENT_BINARY_DIR}/gmsh.framework/Headers/
+        WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
     endforeach()
     if(HAVE_CONTRIB_EIGEN) # the private API depends on Eigen
-      add_custom_command(TARGET framework POST_BUILD COMMAND ${CMAKE_COMMAND}
-          -E copy_directory contrib/eigen/Eigen
-          ${CMAKE_CURRENT_BINARY_DIR}/gmsh.framework/Headers/Eigen
-          WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
+      add_custom_command(
+        TARGET framework
+        POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_directory contrib/eigen/Eigen
+                ${CMAKE_CURRENT_BINARY_DIR}/gmsh.framework/Headers/Eigen
+        WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
     endif()
   endif()
 endif()
@@ -2150,7 +2518,8 @@ set(CPACK_PACKAGE_VERSION_MINOR ${GMSH_MINOR_VERSION})
 set(CPACK_PACKAGE_VERSION_PATCH ${GMSH_PATCH_VERSION})
 set(CPACK_PACKAGE_DESCRIPTION_FILE ${WELCOME_FILE})
 set(CPACK_PACKAGE_DESCRIPTION_SUMMARY
-    "3D finite element mesh generator with built-in CAD engine and post-processor")
+    "3D finite element mesh generator with built-in CAD engine and post-processor"
+)
 if(GMSH_EXTRA_VERSION MATCHES "-git.*") # so that we'll overwrite the archives
   set(CPACK_PACKAGE_FILE_NAME gmsh${GMSH_EXTRA_VERSION_ORIG}-git-${GMSH_OS})
   set(CPACK_SOURCE_PACKAGE_FILE_NAME gmsh${GMSH_EXTRA_VERSION_ORIG}-git-source)
@@ -2169,19 +2538,39 @@ else()
   set(CPACK_STRIP_FILES FALSE)
 endif()
 set(CPACK_SOURCE_GENERATOR TGZ)
-set(CPACK_SOURCE_IGNORE_FILES "${CMAKE_CURRENT_BINARY_DIR}" "/CVS/" "/.svn" "/.git"
-    "~$" "DS_Store$" "GmshConfig.h$" "GmshVersion.h$" "/benchmarks/" "/tmp/"
-    "/bin/" "/lib/" "/nightly/" "GPATH" "GRTAGS" "GSYMS" "GTAGS" "/HTML/"
-    "/contrib/3M/" "/contrib/Parasolid/")
+set(CPACK_SOURCE_IGNORE_FILES
+    "${CMAKE_CURRENT_BINARY_DIR}"
+    "/CVS/"
+    "/.svn"
+    "/.git"
+    "~$"
+    "DS_Store$"
+    "GmshConfig.h$"
+    "GmshVersion.h$"
+    "/benchmarks/"
+    "/tmp/"
+    "/bin/"
+    "/lib/"
+    "/nightly/"
+    "GPATH"
+    "GRTAGS"
+    "GSYMS"
+    "GTAGS"
+    "/HTML/"
+    "/contrib/3M/"
+    "/contrib/Parasolid/")
 
 if(UNIX)
   # make sure we remove previous installs before doing the next one (on Mac for
   # example "make package; make package_source" would lead to huge file lists
   # getting generated due to the 'Applications' symlink in the bundle)
-  set(CPACK_INSTALL_COMMANDS "rm -rf ${CMAKE_CURRENT_BINARY_DIR}/_CPack_Packages")
+  set(CPACK_INSTALL_COMMANDS
+      "rm -rf ${CMAKE_CURRENT_BINARY_DIR}/_CPack_Packages")
 endif()
 
-if(APPLE AND ENABLE_OS_SPECIFIC_INSTALL AND HAVE_FLTK)
+if(APPLE
+   AND ENABLE_OS_SPECIFIC_INSTALL
+   AND HAVE_FLTK)
   set(CPACK_GENERATOR Bundle)
   set(CPACK_BUNDLE_NAME Gmsh)
   file(READ ${CMAKE_CURRENT_SOURCE_DIR}/utils/misc/gmsh_app.plist F0)
@@ -2191,18 +2580,28 @@ if(APPLE AND ENABLE_OS_SPECIFIC_INSTALL AND HAVE_FLTK)
   set(CPACK_BUNDLE_ICON ${CMAKE_CURRENT_SOURCE_DIR}/src/fltk/MacIcons.icns)
   if(PACKAGER STREQUAL "geuzaine")
     # automatic codesigning of the .app
-    set(CPACK_BUNDLE_APPLE_CERT_APP "Developer ID Application: Christophe Geuzaine")
+    set(CPACK_BUNDLE_APPLE_CERT_APP
+        "Developer ID Application: Christophe Geuzaine")
     # enable hardened runtime (necessary for notarization and app store)
-    set(CPACK_BUNDLE_APPLE_CODESIGN_PARAMETER "--deep --force --options runtime")
+    set(CPACK_BUNDLE_APPLE_CODESIGN_PARAMETER
+        "--deep --force --options runtime")
   endif()
-  install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/src/fltk/MacIconsGeo.icns DESTINATION .
-          RENAME GmshGeo.icns)
-  install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/src/fltk/MacIconsMsh.icns DESTINATION .
-          RENAME GmshMsh.icns)
-  install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/src/fltk/MacIconsSol.icns DESTINATION .
-          RENAME GmshSol.icns)
-  install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/src/fltk/MacIconsPos.icns DESTINATION .
-          RENAME GmshPos.icns)
+  install(
+    FILES ${CMAKE_CURRENT_SOURCE_DIR}/src/fltk/MacIconsGeo.icns
+    DESTINATION .
+    RENAME GmshGeo.icns)
+  install(
+    FILES ${CMAKE_CURRENT_SOURCE_DIR}/src/fltk/MacIconsMsh.icns
+    DESTINATION .
+    RENAME GmshMsh.icns)
+  install(
+    FILES ${CMAKE_CURRENT_SOURCE_DIR}/src/fltk/MacIconsSol.icns
+    DESTINATION .
+    RENAME GmshSol.icns)
+  install(
+    FILES ${CMAKE_CURRENT_SOURCE_DIR}/src/fltk/MacIconsPos.icns
+    DESTINATION .
+    RENAME GmshPos.icns)
   set(CPACK_PACKAGE_ICON ${CMAKE_CURRENT_SOURCE_DIR}/src/fltk/MacIcons.icns)
 elseif(WIN32)
   set(CPACK_GENERATOR ZIP)
@@ -2210,13 +2609,16 @@ else()
   set(CPACK_GENERATOR TGZ)
 endif()
 
-if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/utils/wrappers/gmshpy AND
-   ENABLE_PRIVATE_API AND ENABLE_WRAP_PYTHON AND HAVE_PYTHON)
+if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/utils/wrappers/gmshpy
+   AND ENABLE_PRIVATE_API
+   AND ENABLE_WRAP_PYTHON
+   AND HAVE_PYTHON)
   add_subdirectory(utils/wrappers/gmshpy)
 endif()
 
-if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/utils/wrappers/java AND
-   ENABLE_PRIVATE_API AND ENABLE_WRAP_JAVA)
+if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/utils/wrappers/java
+   AND ENABLE_PRIVATE_API
+   AND ENABLE_WRAP_JAVA)
   add_subdirectory(utils/wrappers/java)
 endif()
 
@@ -2229,18 +2631,26 @@ macro(filter_tests IN OUT)
     unset(BAD2)
     unset(BAD3)
     # OpenCASCADE
-    if(NOT HAVE_OCC AND NOT BAD1 AND NOT BAD2 AND NOT BAD3)
+    if(NOT HAVE_OCC
+       AND NOT BAD1
+       AND NOT BAD2
+       AND NOT BAD3)
       file(STRINGS ${FILE} BAD1 REGEX "^SetFactory.*OpenCASCADE.*")
       file(STRINGS ${FILE} BAD2 REGEX ".*occ\\.synchronize.*")
       file(STRINGS ${FILE} BAD3 REGEX ".*occ::synchronize.*")
     endif()
     # Metis
-    if(NOT HAVE_METIS AND NOT BAD1 AND NOT BAD2 AND NOT BAD3)
+    if(NOT HAVE_METIS
+       AND NOT BAD1
+       AND NOT BAD2
+       AND NOT BAD3)
       file(STRINGS ${FILE} BAD1 REGEX ".*PartitionMesh.*")
       file(STRINGS ${FILE} BAD2 REGEX ".*mesh\\.partition.*")
       file(STRINGS ${FILE} BAD3 REGEX ".*mesh::partition.*")
     endif()
-    if(BAD1 OR BAD2 OR BAD3)
+    if(BAD1
+       OR BAD2
+       OR BAD3)
       message("Skipping test " ${FILE})
     else()
       list(APPEND ${OUT} ${FILE})
@@ -2249,17 +2659,30 @@ macro(filter_tests IN OUT)
 endmacro()
 
 if(ENABLE_TESTS AND NOT DISABLE_GMSH_TESTS)
-  # disabling tests is useful when including this CMakeLists in an external project
+  # disabling tests is useful when including this CMakeLists in an external
+  # project
   include(CTest)
-  file(GLOB_RECURSE ALLFILES
-       tutorials/*.geo examples/*.geo benchmarks/?d/*.geo benchmarks/extrude/*.geo
-       benchmarks/occ/*.geo)
+  file(
+    GLOB_RECURSE
+    ALLFILES
+    tutorials/*.geo
+    examples/*.geo
+    benchmarks/?d/*.geo
+    benchmarks/extrude/*.geo
+    benchmarks/occ/*.geo)
   filter_tests("${ALLFILES}" TESTFILES)
   foreach(TESTFILE ${TESTFILES})
     # use relative path for Cygwin/MinGW (the pure win exe built with the MinGW
     # compilers does not understand a full Cygwin-style path)
-    FILE(RELATIVE_PATH TEST ${CMAKE_CURRENT_BINARY_DIR} ${TESTFILE})
-    add_test(${TEST} ./gmsh ${TEST} -3 -nopopup -o ./tmp.msh)
+    file(RELATIVE_PATH TEST ${CMAKE_CURRENT_BINARY_DIR} ${TESTFILE})
+    add_test(
+      ${TEST}
+      ./gmsh
+      ${TEST}
+      -3
+      -nopopup
+      -o
+      ./tmp.msh)
   endforeach()
   # test c++ api tutorials with dynamic builds
   if(ENABLE_BUILD_DYNAMIC)
@@ -2292,11 +2715,15 @@ if(ENABLE_TESTS AND NOT DISABLE_GMSH_TESTS)
         get_filename_component(TEST ${TESTFILE} NAME)
         string(REPLACE "\." "_" TEST ${TEST})
         add_test(NAME ${TEST} COMMAND ${PYTHON_EXECUTABLE} ${TESTFILE} -nopopup)
-        set_property(TEST ${TEST} APPEND PROPERTY ENVIRONMENT
-                     "PYTHONPATH=${CMAKE_SOURCE_DIR}/api")
-        set_property(TEST ${TEST} APPEND PROPERTY ENVIRONMENT
-                     "LD_LIBRARY_PATH=${CMAKE_CURRENT_BINARY_DIR}")
-        endforeach()
+        set_property(
+          TEST ${TEST}
+          APPEND
+          PROPERTY ENVIRONMENT "PYTHONPATH=${CMAKE_SOURCE_DIR}/api")
+        set_property(
+          TEST ${TEST}
+          APPEND
+          PROPERTY ENVIRONMENT "LD_LIBRARY_PATH=${CMAKE_CURRENT_BINARY_DIR}")
+      endforeach()
     endif()
   endif()
 endif()
@@ -2311,9 +2738,29 @@ message(STATUS " * C++ compiler: " ${CMAKE_CXX_COMPILER})
 message(STATUS " * Install prefix: " ${CMAKE_INSTALL_PREFIX})
 message(STATUS "")
 
-mark_as_advanced(ANN_INC ANN_LIB CAIRO_LIB CAIRO_INC CGNS_INC GMM_INC
-                 GMP_INC GMP_LIB MMG_INC MMG_LIB HDF5_LIB
-                 MED_LIB OCC_INC SZ_LIB
-                 PETSC_LIBS SLEPC_INC SLEPC_INC2 SLEPC_LIB
-                 BISON FLEX MAKEINFO TEXI2PDF FLTK_CONFIG_SCRIPT
-                 GMSH_EXTERNAL_INCLUDE_DIRS GMSH_EXTERNAL_LIBRARIES)
+mark_as_advanced(
+  ANN_INC
+  ANN_LIB
+  CAIRO_LIB
+  CAIRO_INC
+  CGNS_INC
+  GMM_INC
+  GMP_INC
+  GMP_LIB
+  MMG_INC
+  MMG_LIB
+  HDF5_LIB
+  MED_LIB
+  OCC_INC
+  SZ_LIB
+  PETSC_LIBS
+  SLEPC_INC
+  SLEPC_INC2
+  SLEPC_LIB
+  BISON
+  FLEX
+  MAKEINFO
+  TEXI2PDF
+  FLTK_CONFIG_SCRIPT
+  GMSH_EXTERNAL_INCLUDE_DIRS
+  GMSH_EXTERNAL_LIBRARIES)
